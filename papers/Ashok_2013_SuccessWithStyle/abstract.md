@@ -1,0 +1,9 @@
+# Abstract
+
+## Original Abstract
+
+Predicting the success of literary works is a curious question among publishers and aspiring writers alike. We examine the quantitative connection, if any, between writing style and successful literature. Based on novels over several different genres, we probe the predictive power of statistical stylometry in discriminating successful literary works, and identify characteristic stylistic elements that are more prominent in successful writings. Our study reports for the first time that statistical stylometry can be surprisingly effective in discriminating highly successful literature from less successful counterpart, achieving accuracy up to 84%. Closer analyses lead to several new insights into the characteristics of the writing style in successful literature, including findings that are contrary to the conventional wisdom with respect to good writing style and readability.
+
+## Our Interpretation
+
+The paper establishes that writing style -- independent of content, plot, or thematic concerns -- carries measurable statistical signal about literary success. The most striking finding is not the classification accuracy itself but the specific stylistic patterns: successful fiction uses more nouns and prepositions (concrete description and spatial/relational framing) and fewer verbs and adverbs (action narration), more cognitive verbs ("thought", "recognized") than emotion verbs ("want", "desire"), more syntactically complex sentences, and is actually slightly less readable than less successful work. This inverts the "write simply and clearly" conventional wisdom, suggesting that the conceptual density of good fiction requires (or at least correlates with) linguistic complexity. For story generation, this provides quantifiable style targets, though the pre-1923 Gutenberg corpus and the conflation of download counts with quality should temper direct application.

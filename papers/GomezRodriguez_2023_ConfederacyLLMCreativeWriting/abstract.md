@@ -1,0 +1,9 @@
+# Abstract
+
+## Original Text (Verbatim)
+We evaluate a range of recent LLMs on English creative writing, a challenging and complex task that requires imagination, coherence, and style. We use a difficult, open-ended scenario chosen to avoid training data reuse: an epic narration of a single combat between Ignatius J. Reilly, the protagonist of the Pulitzer Prize-winning novel A Confederacy of Dunces (1980), and a pterodactyl, a prehistoric flying reptile. We ask several LLMs and humans to write such a story and conduct a human evalution involving various criteria such as fluency, coherence, originality, humor, and style. Our results show that some state-of-the-art commercial LLMs match or slightly outperform our writers in most dimensions; whereas open-source LLMs lag behind. Humans retain an edge in creativity, while humor shows a binary divide between LLMs that can handle it comparably to humans and those that fail at it. We discuss the implications and limitations of our study and suggest directions for future research.
+
+---
+
+## Our Interpretation
+The paper addresses the lack of comprehensive, rubric-based evaluations comparing multiple LLMs to human writers on creative fiction, using a deliberately novel scenario to prevent training data contamination. The key finding is that as of mid-2023, top commercial LLMs (GPT-4, Claude) can produce creative writing rated at or above the level of trained Creative Writing students on most craft dimensions, but humans still lead in originality, and humor remains a sharp differentiator where most models fail completely. For story generation systems, this provides both a reusable evaluation framework (the 10-item rubric) and a calibrated understanding of which creative writing dimensions current LLMs handle well versus poorly, directly informing where human-in-the-loop intervention or specialized techniques are most needed.

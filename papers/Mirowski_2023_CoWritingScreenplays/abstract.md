@@ -1,0 +1,7 @@
+# Abstract
+
+## Original Abstract
+The paper presents Dramatron, a system that uses large language models to generate scripts and screenplays through a hierarchical prompt-chaining approach, where a human-provided log line seeds the generation of title, characters, plot outline (structured around narrative arcs), location descriptions, and scene dialogue. The system is evaluated through co-writing sessions with 15 professional playwrights, screenwriters, directors, actors, and producers, with five co-written scripts staged at the Edmonton International Fringe Theatre Festival.
+
+## Our Interpretation
+This is primarily an evaluation paper — the technical contribution (prompt chaining with Chinchilla 70B) is straightforward, but the expert evaluation is uniquely valuable. The 15 industry professionals identified exactly where LLM-generated creative writing fails at the craft level: no subtext (everything stated explicitly), no character motivation (characters announce their wants), no cross-scene coherence (parallel generation without shared context), and stereotype/bias in character portrayal. These failure modes map directly to the craft principles identified in our research reports (Swain's MRUs, Chekhov's show-don't-tell, Egri's character-as-premise). The professionals' suggested improvements — character relationship graphs, sequential scene generation, iterative rewriting, non-linear hierarchy — read as a requirements document for the metanovel framework.

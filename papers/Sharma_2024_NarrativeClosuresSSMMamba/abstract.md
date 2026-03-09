@@ -1,0 +1,11 @@
+# Abstract
+
+## Original Text (Verbatim)
+
+Writing stories is an engaging yet challenging endeavor. Often, authors encounter moments of creative block, where the path forward in their narrative becomes obscured. This paper is designed to address such moments by providing an innovative solution: A tool that completes stories based on given prompts. By inputting a short story prompt, users can receive a conclusion to their story, articulated in one sentence or more, thereby enhancing the storytelling process with AI-driven creativity. This tool aims not only to assist authors in navigating writer's block but also to offer a fun and interactive way for anyone to expand on story ideas spontaneously. Through this paper, we explore the intersection of artificial intelligence and creative writing, pushing the boundaries of how stories can be crafted and concluded. To create our final text-generation models, we used a pre-trained GPT-3.5 model and a newly created finetuned SSM-Mamba model, both of which perform well on a comprehensive list of metrics including BERT score, METEOR, BLEU, ROUGE, and Perplexity. The SSM model has also been made public for the NLP community on HuggingFace models as an open source contribution, which for the timebeing is a first of its kind state-space model for story-generation task on HuggingFace.
+
+---
+
+## Our Interpretation
+
+This paper tackles the narrow problem of generating a single concluding sentence for very short (five-sentence) commonsense stories, comparing a fine-tuned 370M-parameter Mamba state-space model against zero-shot GPT-3.5 on the ROCStories dataset. The key finding is that the small fine-tuned SSM approaches GPT-3.5 quality on lexical overlap metrics but falls short on perplexity and human evaluation, suggesting SSMs are a viable but not yet competitive alternative to large transformers for this constrained story generation task. For story generation systems, the paper's primary value is as an early exploration of SSM architectures for narrative text and as a reference point for evaluation methodology on short story completion tasks.

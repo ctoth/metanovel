@@ -1,0 +1,3 @@
+# Co-Writing Screenplays and Theatre Scripts with Language Models
+
+Mirowski et al. present Dramatron, a hierarchical prompt-chaining system for co-writing scripts that generates title, characters, plot outline, location descriptions, and scene dialogue from a single log line, evaluated through 2-hour co-writing sessions with 15 theatre and film industry professionals. The study provides the largest expert evaluation of LLM-assisted creative writing, revealing that hierarchical generation, multi-candidate selection, and edit-based workflows are strongly valued, while character consistency, subtext, and motivation remain critical unsolved problems.

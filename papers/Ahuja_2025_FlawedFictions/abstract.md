@@ -1,0 +1,11 @@
+# Abstract
+
+## Original Text (Verbatim)
+
+Stories are a fundamental aspect of human experience. Engaging deeply with stories and spotting *plot holes*--inconsistencies in a storyline that break the internal logic or rules of a story's world--requires nuanced reasoning skills, including tracking entities and events and their interplay, abstract thinking, pragmatic narrative understanding, commonsense and social reasoning, and theory of mind. As Large Language Models (LLMs) increasingly generate, interpret, and modify text, rigorously assessing their narrative consistency and deeper language understanding becomes critical. However, existing benchmarks focus mainly on surface-level comprehension. In this work, we propose *plot hole detection* in stories as a proxy to evaluate language understanding and reasoning in LLMs. We introduce FLAWEDFICTIONSMAKER, a novel algorithm to controllably and carefully synthesize plot holes in human-written stories. Using this algorithm, we construct a benchmark to evaluate LLMs' plot hole detection abilities--FLAWEDFICTIONS--robust to contamination, with human filtering ensuring high quality. We find that state-of-the-art LLMs struggle in accurately solving FLAWEDFICTIONS regardless of the reasoning effort allowed, with performance significantly degrading as story length increases. Finally, we show that LLM-based story summarization and story generation are prone to introducing plot holes, with 50%+ and 100%+ increases in plot hole detection rates with respect to human-written originals.
+
+---
+
+## Our Interpretation
+
+This paper addresses a gap in LLM evaluation by proposing plot hole detection as a test of deep narrative reasoning--going beyond surface comprehension to require entity state tracking, commonsense reasoning, and theory of mind. The key finding is sobering for story generation: even the best frontier models barely match human performance on detecting inconsistencies in short stories, and performance collapses on anything over 1200 words. For story generation systems, this means LLMs cannot be relied upon to self-police narrative consistency, and explicit consistency-checking mechanisms (state tracking, entity databases, verification pipelines) are essential rather than optional.

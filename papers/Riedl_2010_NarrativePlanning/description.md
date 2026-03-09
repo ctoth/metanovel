@@ -1,0 +1,3 @@
+# Narrative Planning: Balancing Plot and Character
+
+Riedl and Young present IPOCL (Intent-driven Partial Order Causal Link), a narrative planning algorithm that extends classical AI planning to generate story event sequences satisfying both logical causal plot progression and character believability by ensuring every character action is motivated by identifiable character goals through intent-tracking refinement search. The paper formally defines the central tension between plot coherence and character believability that remains the core challenge in story generation systems, demonstrating through evaluation on an Aladdin-based story domain that IPOCL plans significantly improve audience comprehension of character intentions compared to standard planners.

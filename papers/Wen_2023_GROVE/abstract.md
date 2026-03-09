@@ -1,0 +1,11 @@
+# Abstract
+
+## Original Text (Verbatim)
+
+Conditional story generation is significant in human-machine interaction, particularly in producing stories with complex plots. While Large language models (LLMs) perform well on multiple NLP tasks, including story generation, it is challenging to generate stories with both complex and creative plots. Existing methods often rely on detailed prompts to guide LLMs to meet target conditions, which inadvertently restrict the creative potential of the generated stories. We argue that leveraging information from exemplary human-written stories facilitates generating more diverse plotlines. Delving deeper into story details helps build complex and credible plots. In this paper, we propose a retrieval-auGmented stoRy generation framework with a fOrest of eVidEnce (GROVE) to enhance stories' complexity. We build a retrieval repository for target conditions to produce few-shot examples to prompt LLMs. Additionally, we design an "asking-why" prompting scheme that extracts a forest of evidence, providing compensation for the ambiguities that may occur in the generated story. This iterative process uncovers underlying story backgrounds. Finally, we select the most fitting chains of evidence from the evidence forest and integrate them into the generated story, thereby enhancing the narrative's complexity and credibility. Experimental results and numerous examples verify the effectiveness of our method.
+
+---
+
+## Our Interpretation
+
+The paper addresses a fundamental tension in LLM-based story generation: detailed prompting improves controllability but restricts creative complexity, while open-ended generation lacks the depth needed for compelling narratives. GROVE resolves this by retrieving exemplary human stories as inspiration and then systematically extracting layers of background context ("evidence") through iterative "why" questioning, which fills in the causal gaps and unexplained elements that make AI-generated stories feel shallow. For story generation systems, this provides a practical, prompt-engineering-based pipeline for adding narrative depth and multi-plot complexity without model fine-tuning, making it especially relevant for systems that need to produce stories with rich world-building and credible backstory.

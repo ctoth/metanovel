@@ -1,0 +1,4 @@
+---
+tags: [counterfactual-reasoning, story-evaluation, causal-inference, dataset]
+---
+This paper introduces Counterfactual Story Rewriting and the TIMETRAVEL dataset (~30K human-written counterfactual revisions of ROCStories), formalizing the task of minimally rewriting a story's ending when a causal premise changes while preserving invariant elements. Key findings show that GPT/GPT-2 models struggle with genuine causal reasoning even when fine-tuned, that supervised training encourages paraphrasing rather than counterfactual thinking, and critically that standard automatic metrics (BLEU, ROUGE) anti-correlate with counterfactual quality, making them actively misleading for evaluating story revision. The causal invariance concept and the negative metric correlation finding are directly relevant to designing consistency checkers and evaluation pipelines for story generation systems that involve revision loops.

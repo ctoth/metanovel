@@ -1,0 +1,3 @@
+# MetaGPT: Meta Programming for a Multi-Agent Collaborative Framework
+
+MetaGPT encodes Standardized Operating Procedures (SOPs) from human organizations into LLM-based multi-agent collaboration, assigning five specialized roles (Product Manager, Architect, Project Manager, Engineer, QA Engineer) that communicate through structured artifacts via a shared message pool with publish-subscribe routing, achieving state-of-the-art code generation (85.9% Pass@1 on HumanEval) with 100% task completion and minimal human revision. The key insight is that structured communication interfaces (documents, diagrams, specifications) dramatically reduce cascading hallucinations compared to free-form natural language chat between agents.

@@ -1,0 +1,11 @@
+# Abstract
+
+## Original Text (Verbatim)
+
+Interactive fiction works are computational literary works that accept text input from a user and produce text output in reply. This dissertation describes the creation of a new IF system, nn, designed specifically to vary the narrating of events during interaction. The nn system separates the simulated world, which changes as the result of the interactor's input and other activity, from the narrative expression of this world. This separation allows the same underlying events and existents to be told about in different ways, according to various plans for narrating. The nn system is based on a new, formal analysis of interactive fiction that accounts for how IF works relate to narratology and to computer science. While the implementation is in certain ways rudimentary, it demonstrates how interactive fiction can be understood in terms of narratological concepts and how it can produce literary output that varies along important narrative dimensions. These narratological categories --- order, speed, frequency, mood, and voice --- are ones identified by Gérard Genette and widely employed in narratology. Three works of interactive fiction have been developed in the nn system: an original IF piece The Battle of Walcot Keep, a re-implementation of a standard test case Cloak of Darkness, and a demonstration piece Adventure in Style.
+
+---
+
+## Our Interpretation
+
+Montfort formalizes the separation between world simulation (what happens) and narrative expression (how it is told) in a working interactive fiction system, implementing Genette's five narratological categories as configurable parameters that control narration style. This is the most thorough computational formalization of narratology in the collection, providing a concrete architecture -- with per-character knowledge models (Focalizer Worlds), a Plan for Narrating configuration dictionary, and a Reichenbach-based tense system -- that demonstrates how the same story events can be narrated in fundamentally different ways. The world/discourse separation, character-specific knowledge tracking, and narrative configuration concepts are directly transferable to the planning/writing decomposition in modern multi-agent story generation systems.

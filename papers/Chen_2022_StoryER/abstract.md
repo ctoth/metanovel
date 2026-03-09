@@ -1,0 +1,11 @@
+# Abstract
+
+## Original Text (Verbatim)
+
+Existing automatic story evaluation methods place a premium on story lexical level coherence, deviating from human preference. We go beyond this limitation by considering a novel Story Evaluation method that mimics human preference when judging a story, namely StoryER, which consists of three subtasks: Ranking, Rating and Reasoning. Given either a machine-generated or a human-written story, StoryER requires the machine to output 1) a preference score that corresponds to human preference, 2) specific ratings and their corresponding confidences for various aspects (e.g., opening, character-shaping). To support these tasks, we introduce a well-annotated dataset comprising (i) 100k ranked story pairs; and (ii) a set of 46k ratings and comments on various aspects of the story. We finetune a Longformer-Encoder-Decoder (LED) on the collected dataset, with the encoder responsible for preference score and aspect prediction and the decoder for comment generation. Our comprehensive experiments result in a competitive benchmark for each task, showing the high correlation to human preference. In addition, we have witnessed the joint learning of the preference scores, the aspect ratings, and the comments brings gain in each single task. Our dataset and benchmarks are publicly available to advance the research of story evaluation tasks.
+
+---
+
+## Our Interpretation
+
+StoryER addresses the fundamental misalignment between existing automatic story metrics (which focus on surface-level lexical coherence) and what readers actually prefer, by framing story evaluation as three joint tasks: scoring overall preference, rating specific narrative aspects, and generating explanatory comments. The key finding is that training a Longformer model jointly on ranking (100k upvote-paired stories), rating (10 aspect categories), and reasoning (natural language comments) yields mutual improvements across all tasks and achieves significantly higher correlation with human judgment than prior coherence-based metrics. For story generation systems, this provides both a concrete evaluation benchmark with 10 predefined quality dimensions and an architectural pattern for building evaluator agents that produce both numerical scores and actionable natural language feedback.

@@ -1,0 +1,11 @@
+# Abstract
+
+## Original Text (Verbatim)
+
+With the remarkable advancements in image generation and open-form text generation, the creation of interleaved image-text content has become an increasingly intriguing field. Multimodal story generation, characterized by producing narrative texts and vivid images in an interleaved manner, has emerged as a valuable and practical task with broad applications. However, this task poses significant challenges, as it necessitates the comprehension of the complex interplay between texts and images, and the ability to generate long sequences of coherent, contextually relevant texts and visuals. In this work, we propose SEED-Story, a novel method that leverages a Multimodal Large Language Model (MLLM) to generate extended multimodal stories. Our model, built upon the powerful comprehension capability of MLLM, predicts text tokens as well as visual tokens, which are subsequently processed with an adapted visual de-tokenizer to produce images with consistent characters and styles. We further propose multimodal attention sink mechanism to enable the generation of stories with up to 25 sequences (only 10 for training) in a highly efficient autoregressive manner. Additionally, we present a large-scale and high-resolution dataset named StoryStream for training our model and quantitatively evaluating the task of multimodal story generation in various aspects. All models, training and inference codes are released in https://github.com/TencentARC/SEED-Story.
+
+---
+
+## Our Interpretation
+
+This paper tackles the challenge of generating long, coherent stories that interleave narrative text with corresponding images -- essentially automated illustrated storybook creation. The key technical insight is the "multimodal attention sink," which allows the model to generate stories 2.5x longer than its training sequences by selectively retaining important token positions (story beginnings, image boundaries) in a sliding attention window rather than trying to attend to everything. For text-based story generation, the most transferable concepts are the train-short-test-long strategy via attention management and the StoryStream dataset construction pipeline that uses MLLMs to convert video keyframes into narrative training data.

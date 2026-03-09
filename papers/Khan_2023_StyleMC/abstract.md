@@ -1,0 +1,11 @@
+# Abstract
+
+## Original Text (Verbatim)
+
+Prior work in style-controlled text generation has focused on tasks such as emulating the style of prolific literary authors, producing formal or informal text, and mitigating toxicity of generated text. Plentiful demonstrations of these styles are available, and as a result modern language models are often able to emulate them, either via prompting or discriminative control. However, in applications such as writing assistants, it is desirable for language models to produce text in an *author-specific* style on the basis of a potentially small writing sample. For example, someone writing in a particular dialect may prefer writing suggestions that retain the same dialect. We find that instruction-tuned language models can struggle to reproduce author-specific style demonstrated in a prompt. Instead, we propose to guide a language model to generate text in a target style using contrastively-trained representations that capture stylometric features. Our approach (STYLEMC) combines an author-adapted language model with sequence-level inference to improve stylistic consistency, and is found to be effective in a variety of conditions, including unconditional generation and style transfer. Additionally, we find that the proposed approach can serve as an effective anonymization method, by editing a document to mask authorship while preserving the original meaning.
+
+---
+
+## Our Interpretation
+
+The paper tackles the problem of generating text that matches a specific person's writing style when you only have a handful of their writing samples -- a much harder task than matching broad categories like "formal" or "casual." The key finding is that their StyleMC approach, which uses learned style embeddings to re-score a language model's outputs via energy-based inference, significantly outperforms even GPT-4 few-shot prompting at reproducing author-specific stylistic features. For story generation, this is relevant because it provides a mechanism for maintaining distinct character voices or consistent narrative style without fine-tuning, using a modular constraint-based architecture that could be layered on top of any generation system.

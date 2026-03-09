@@ -1,0 +1,9 @@
+# Abstract
+
+## Original Text (Verbatim)
+Existing datasets for narrative understanding often fail to represent the complexity and uncertainty of relationships in real-life social scenarios. To address this gap, we introduce a new benchmark, Conan, designed for extracting and analysing intricate character relation graphs from detective narratives. Specifically, we designed hierarchical relationship categories and manually extracted and annotated role-oriented relationships from the perspectives of various characters, incorporating both public relationships known to most characters and secret ones known to only a few. Our experiments with advanced Large Language Models (LLMs) like GPT-3.5, GPT-4, and Llama2 reveal their limitations in inferencing complex relationships and handling longer narratives. The combination of the Conan dataset and our pipeline strategy is geared towards understanding the ability of LLMs to comprehend nuanced relational dynamics in narrative contexts.
+
+---
+
+## Our Interpretation
+The paper addresses the gap in evaluating LLMs' ability to understand layered character relationships in narratives -- specifically relationships that are public, secret (known to few), or must be inferred by synthesizing conflicting information across multiple character perspectives, as found in detective fiction. The key finding is that even GPT-4 achieves only F1=0.276 at best (single perspective) and F1=0.125 (all perspectives) on relationship extraction, with performance degrading sharply on longer narratives and secret/inferred relationships, confirming that current LLMs cannot reliably track complex social dynamics across extended text. For story generation, this establishes that any system generating narratives with layered character relationships (secrets, false identities, conflicting perspectives) needs explicit external tracking mechanisms rather than relying on LLM context comprehension alone.

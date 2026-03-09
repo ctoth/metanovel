@@ -1,0 +1,11 @@
+# Abstract
+
+## Original Text (Verbatim)
+
+We introduce a novel multi-agent system for automating story annotation through the generation of tailored prompts for a large language model (LLM). This system utilizes two agents: Agent A is responsible for generating prompts that identify the key information necessary for reconstructing the story, while Agent B reconstructs the story from these annotations and provides feedback to refine the initial prompts. Human evaluations and perplexity scores revealed that optimized prompts significantly enhance the model's narrative reconstruction accuracy and confidence, demonstrating that dynamic interaction between agents substantially boosts the annotation process's precision and efficiency. Utilizing this innovative approach, we created the "StorySense" corpus, containing 615 stories, meticulously annotated to facilitate comprehensive story analysis. The paper also demonstrates the practical application of our annotated dataset by drawing the story arcs of two distinct stories, showcasing the utility of the annotated information in story structure analysis and understanding.
+
+---
+
+## Our Interpretation
+
+The paper addresses the problem of automating the extraction of structured narrative information (character states, relationships, events, narrative techniques) from stories, which has traditionally required expensive manual annotation. The key finding is that a two-agent feedback loop -- where one agent annotates and another critiques by attempting to reconstruct the story from those annotations -- produces meaningfully better annotation prompts than a single-pass approach, as validated by both human relevance ratings and perplexity measurements. For story generation, the main takeaway is the "reconstruction-as-evaluation" principle: if annotations (or by extension, outlines/plans) are sufficient to faithfully reconstruct a story, they capture the essential narrative information -- a useful criterion for evaluating intermediate representations in hierarchical story planning systems.

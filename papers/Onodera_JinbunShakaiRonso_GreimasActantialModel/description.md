@@ -1,0 +1,3 @@
+# Greimas's Actantial Model and the Cinderella Story
+
+An educational article by Onodera Susumu that introduces Greimas's actantial model as "the simplest way for the structural analysis of narratives," tracing its development from Propp's morphology through Bremond's generalization to Greimas's six-actant paradigmatic model (Sujet, Objet, Destinateur, Destinataire, Adjuvant, Opposant), and demonstrating its analytical power through a detailed multi-perspective actantial analysis of the Cinderella story that reveals how even a simple narrative contains multiple interlocking plot structures (Cinderella's desire, stepsisters' anti-sujet desire, prince's desire) visible only through systematic structural decomposition.

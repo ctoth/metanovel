@@ -1,0 +1,11 @@
+# Abstract
+
+## Original Text (Verbatim)
+
+There has been a recent explosion of impressive generative models that can produce high quality images (or videos) conditioned on text descriptions. However, all such approaches rely on conditional sentences that contain unambiguous descriptions of scenes and main actors in them. Therefore employing such models for more complex task of story visualization, where naturally references and co-references exist, and one requires to reason about when to maintain consistency of actors and backgrounds across frames/scenes, and when not to, based on story progression, remains a challenge. In this work, we address the aforementioned challenges and propose a novel autoregressive diffusion-based framework with a visual memory module that implicitly captures the actor and background context across the generated frames. Sentence-conditioned soft attention over the memories enables effective reference resolution and learns to maintain scene and actor consistency when needed. To validate the effectiveness of our approach, we extend the MUGEN dataset and introduce additional characters, backgrounds and referencing in multi-sentence storylines. Our experiments for story generation on the MUGEN, the PororoSV and the FlintstonesSV dataset show that our method not only outperforms prior state-of-the-art in generating frames with high visual quality, which are consistent with the story, but also models appropriate correspondences between the characters and the background.
+
+---
+
+## Our Interpretation
+
+This paper tackles a fundamental problem in sequential story generation: when story text uses pronouns and references instead of repeating character names, existing models lose track of identity and context. The authors solve this by adding a memory-attention module to a latent diffusion model that uses sentence-level semantic similarity to retrieve relevant visual context from previously generated frames, enabling implicit co-reference resolution. For text-based story generation systems, this demonstrates that maintaining entity consistency across story steps requires explicit mechanisms for propagating context -- whether through visual memory (as here) or analogous textual memory -- and provides a concrete attention-based architecture pattern for doing so.

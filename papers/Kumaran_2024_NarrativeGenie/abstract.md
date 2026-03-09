@@ -1,0 +1,11 @@
+# Abstract
+
+## Original Text (Verbatim)
+
+Interactive narrative in games utilize a combination of dynamic adaptability and predefined story elements to support player agency and enhance player engagement. However, crafting such narratives requires significant manual authoring and coding effort to translate scripts to playable game levels. Advances in pretrained large language models (LLMs) have introduced the opportunity to procedurally generate narratives. This paper presents NARRATIVEGENIE, a framework to generate narrative beats as a cohesive, partially ordered sequence of events that shapes narrative progressions from brief natural language instructions. By leveraging LLMs for reasoning and generation, NARRATIVEGENIE translates a designer's story overview into a partially ordered event graph to enable player-driven narrative beat sequencing. Our findings indicate that NARRATIVEGENIE can provide an easy and effective way for designers to generate an interactive game episode with narrative events that align with the intended story arc while at the same time granting players agency in their game experience. We extend our framework to dynamically direct the narrative flow by adapting real-time narrative interactions based on the current game state and player actions. Results demonstrate that NARRATIVEGENIE generates narratives that are coherent and aligned with the designer's vision.
+
+---
+
+## Our Interpretation
+
+NarrativeGenie addresses the labor-intensive process of turning story ideas into playable interactive game narratives by using LLMs to automatically convert a short designer-provided story summary into a structured graph of narrative events (beats) with explicit dependencies, then generating complete 3D game episodes including NPC dialogues and character positioning. The key finding is that this pipeline can produce narratives that are both coherent and aligned with designer intent while supporting non-linear player-driven progression, with the Adaptive Dialogue Manager component enabling real-time narrative adaptation during gameplay. For story generation systems, the paper's primary value lies in its partially ordered event graph representation with dependency tracking and the pattern of using both the original narrative plan and current runtime state as dual context for dynamic content generation.

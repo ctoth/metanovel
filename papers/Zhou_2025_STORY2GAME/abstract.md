@@ -1,0 +1,11 @@
+# Abstract
+
+## Original Text (Verbatim)
+
+We introduce STORY2GAME, a novel approach to using Large Language Models to generate text-based interactive fiction games that starts by generating a story, populates the world, and builds the code for actions in a game engine that enables the story to play out interactively. Whereas a given set of hard-coded actions can artificially constrain story generation, the ability to generate actions means the story generation process can be more open-ended but still allow for experiences that are grounded in a game state. The key to successful action generation is to use LLM-generated preconditions and effects of actions in the stories as guides for what aspects of the game state must be tracked and changed by the game engine when a player performs an action. We also introduce a technique for dynamically generating new actions to accommodate the player's desire to perform actions that they think of that are not part of the story. Dynamic action generation may require on-the-fly updates to the game engine's state representation and revision of previously generated actions. We evaluate the success rate of action code generation with respect to whether a player can interactively play through the entire generated story.
+
+---
+
+## Our Interpretation
+
+This paper tackles the tension between creative freedom and game-state grounding in LLM-generated interactive fiction: pure LLM generation allows impossible actions (flying without justification, instantly killing the antagonist), while fixed action sets constrain what stories can be told. STORY2GAME resolves this by generating stories with explicit preconditions and effects that translate directly into executable game code, plus a dynamic system that creates new actions at runtime when players go off-script. For story generation systems, this demonstrates that formal state tracking (preconditions, effects, attribute propagation) can ground LLM narratives in consistent, interactive worlds without sacrificing the open-endedness that makes LLMs valuable.

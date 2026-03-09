@@ -1,0 +1,11 @@
+# Abstract
+
+## Original Text (Verbatim)
+
+Generating high-quality stories spanning thousands of tokens requires competency across a variety of skills, from tracking plot and character arcs to keeping a consistent and engaging style. Due to the difficulty of sourcing labeled datasets and precise quality measurements, most work using large language models (LLMs) for long-form story generation uses combinations of hand-designed prompting techniques to elicit author-like behavior. This is a manual process that is highly dependent on the specific story-generation task. Motivated by the recent success of applying RL with Verifiable Rewards to domains like math and coding, we propose a general story-generation task (Next-Chapter Prediction) and a reward formulation (Verified Rewards via Completion Likelihood Improvement) that allows us to use an unlabeled book dataset as a learning signal for reasoning. We learn to reason over a story's condensed information and generate a detailed plan for the next chapter. Our reasoning is evaluated via the chapters it helps a story-generator create, and compared against non-trained and supervised finetuning (SFT) baselines. Pairwise human judgments reveal the chapters our learned reasoning produces are preferred across almost all metrics, and the effect is more pronounced in Scifi and Fantasy genres.
+
+---
+
+## Our Interpretation
+
+The core problem is that RL methods for creative writing lack the verifiable reward signals available in math/coding domains, so the authors propose VR-CLI -- a proxy reward that measures whether a reasoning model's chapter plan improves a frozen generator's ability to predict gold-standard book text (measured via perplexity improvement). The key finding is that RL training with this proxy reward produces reasoning traces that lead to substantially better chapters than both untrained reasoning and supervised fine-tuning, as judged by pairwise human evaluation. For story generation systems, this demonstrates that planning quality can be optimized with RL even in the absence of explicit correctness criteria, and that the reasoning-then-writing paradigm yields the strongest benefits for genres with complex world-building (Sci-Fi, Fantasy).

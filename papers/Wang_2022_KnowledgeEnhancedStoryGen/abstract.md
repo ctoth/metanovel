@@ -1,0 +1,11 @@
+# Abstract
+
+## Original Text (Verbatim)
+
+Storytelling and narrative are fundamental to human experience, intertwined with our social and cultural engagement. As such, researchers have long attempted to create systems that can generate stories automatically. In recent years, powered by deep learning and massive data resources, automatic story generation has shown significant advances. However, considerable challenges, like the need for global coherence in generated stories, still hamper generative models from reaching the same storytelling ability as human narrators. To tackle these challenges, many studies seek to inject structured knowledge into the generation process, which is referred to as structured knowledge-enhanced story generation. Incorporating external knowledge can enhance the logical coherence among story events, achieve better knowledge grounding, and alleviate over-generalization and repetition problems in stories. This survey provides the latest and comprehensive review of this research field: (i) we present a systematic taxonomy regarding how existing methods integrate structured knowledge into story generation; (ii) we summarize involved story corpora, structured knowledge datasets, and evaluation metrics; (iii) we give multidimensional insights into the challenges of knowledge-enhanced story generation and cast light on promising directions for future study.
+
+---
+
+## Our Interpretation
+
+This survey maps the landscape of how external structured knowledge (primarily commonsense knowledge graphs like ConceptNet and ATOMIC) can be injected into neural story generation systems to address persistent problems of incoherence, repetition, and shallow knowledge grounding. The key practical finding is that there are two main integration strategies -- converting knowledge to text for PLM consumption vs. encoding knowledge as embeddings/distributions -- each with distinct trade-offs in flexibility versus structural fidelity. For story generation projects, this survey is valuable as a reference catalog of knowledge sources, integration architectures, available corpora, and evaluation metrics, though its coverage stops before the LLM era (GPT-4, Claude) which may have shifted the landscape significantly.

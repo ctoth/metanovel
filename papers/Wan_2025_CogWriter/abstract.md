@@ -1,0 +1,11 @@
+# Abstract
+
+## Original Text (Verbatim)
+
+Like humans, Large Language Models (LLMs) struggle to generate high-quality long-form text that adheres to strict requirements in a single pass. This challenge is unsurprising, as successful human writing, according to the Cognitive Writing Theory, is a complex cognitive process involving iterative *planning*, *translating*, *reviewing*, and *monitoring*. Motivated by these cognitive principles, we aim to equip LLMs with human-like cognitive writing capabilities through CogWriter, a novel training-free framework that transforms LLM constrained long-form text generation into a systematic cognitive writing paradigm. Our framework consists of two key modules: (1) a Planning Agent that performs *hierarchical planning* to decompose the task, and (2) multiple Generation Agents that execute these plans in parallel. The system maintains quality via continuous *monitoring* and *reviewing* mechanisms, which evaluate outputs against specified requirements and trigger necessary revisions. CogWriter demonstrates exceptional performance on LongGenBench, a benchmark for complex constrained long-form text generation. Even when using Qwen-2.5-14B as its backbone, CogWriter surpasses GPT-4o by 22% in complex instruction completion accuracy while reliably generating texts exceeding 10,000 words. We hope this cognitive science-inspired approach provides a paradigm for LLM writing advancements.
+
+---
+
+## Our Interpretation
+
+The paper addresses the fundamental limitation that LLMs cannot reliably produce long, constraint-heavy documents in a single generation pass, by drawing on how human writers actually work -- through cycles of planning, drafting, reviewing, and monitoring progress. For story generation, the key insight is that decomposing writing into a planning agent (that creates and revises hierarchical outlines) and parallel generation agents (that draft individual sections with local review) is a practical, training-free architecture that dramatically improves both completion and accuracy on structured long-form tasks, suggesting this cognitive decomposition could similarly improve narrative coherence and constraint adherence in novel-length fiction generation.

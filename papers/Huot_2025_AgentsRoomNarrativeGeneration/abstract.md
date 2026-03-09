@@ -1,0 +1,9 @@
+# Abstract
+
+## Original Text (Verbatim)
+Writing compelling fiction is a multifaceted process combining elements such as crafting a plot, developing interesting characters, and using evocative language. While large language models (LLMs) show promise for story writing, they currently rely heavily on intricate prompting, which limits their use. We propose Agents' Room, a generation framework inspired by narrative theory, that decomposes narrative writing into subtasks tackled by specialized agents. To illustrate our method, we introduce Tell Me A Story, a high-quality dataset of complex writing prompts and human-written stories, and a novel evaluation framework designed specifically for assessing long narratives. We show that Agents' Room generates stories that are preferred by expert evaluators over those produced by baseline systems by leveraging collaboration and specialization to decompose the complex story writing task into tractable components. We provide extensive analysis with automated and human-based metrics of the generated output.
+
+---
+
+## Our Interpretation
+The paper addresses the problem of generating coherent, high-quality long-form fiction by moving beyond monolithic prompting approaches to a structured multi-agent pipeline grounded in narrative theory (Freytag's dramatic arc). The key finding is that decomposing story writing into specialized planning agents (conflict, character, setting, plot) and writing agents (exposition through resolution) sharing a scratchpad produces narratives preferred by expert human evaluators over single-call and prompt-chaining baselines. This is directly relevant to story generation systems because it provides a concrete, reproducible architecture for structured narrative decomposition, a new evaluation rubric validated against human judgment, and evidence that agent specialization with collaborative communication improves output quality for creative writing tasks.

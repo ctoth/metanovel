@@ -1,0 +1,11 @@
+# Abstract
+
+## Original Text (Verbatim)
+
+Great novels create immersive worlds with rich character arcs, well-structured plots, and nuanced writing styles. However, current novel generation methods often rely on brief, simplistic story outlines and generate details using plain, generic language. To bridge this gap, we introduce the task of Pastiche Novel Generation, which requires the generated novels to imitate the distinctive features of the original work, including understanding character profiles, predicting plausible plot developments, and writing concrete details using vivid, expressive language. To achieve this, we propose WriterAgent, a novel generation system designed to master the core aspects of literary pastiche. WriterAgent is trained through a curriculum learning paradigm, progressing from low-level stylistic mastery to high-level narrative coherence. Its key tasks include language style learning, character modeling, plot planning, and stylish writing, ensuring comprehensive narrative control. To support this, WriterAgent leverages the WriterLoRA framework, an extension of LoRA with hierarchical and cumulative task-specific modules, each specializing in a different narrative aspect. We evaluate WriterAgent on multilingual classics like Harry Potter and Dream of the Red Chamber, demonstrating its superiority over baselines in capturing the target author's settings, character dynamics, and writing style to produce coherent, faithful narratives. We hope this work inspires literary creativity in NLP.
+
+---
+
+## Our Interpretation
+
+This paper tackles the problem that LLM-generated fiction sounds generic rather than matching a specific author's distinctive voice, character understanding, and plot sensibility. The authors formalize "pastiche novel generation" as a task and solve it by training LLMs through a staged curriculum (first learn style, then characters, then plot, then combine all three for writing), using a custom LoRA variant that keeps each skill in separate modules while sharing a common foundation. For story generation systems, the key takeaway is that authorial style should be learned first and preserved as a foundation, with character and plot capabilities layered on top progressively -- and that evaluating generated fiction requires aspect-specific metrics beyond simple text overlap measures like ROUGE.

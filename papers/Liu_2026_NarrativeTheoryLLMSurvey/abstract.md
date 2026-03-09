@@ -1,0 +1,11 @@
+# Abstract
+
+## Original Text (Verbatim)
+
+Applications of narrative theories using large language models (LLMs) deliver promising use-cases in automatic story generation and understanding tasks. Our survey examines how natural language processing (NLP) research engages with fields of narrative studies, and proposes a taxonomy for ongoing efforts that reflect established distinctions in narratology. We discover patterns in the following: narrative datasets and tasks, narrative theories and NLP pipeline and methodological trends in prompting and fine-tuning. We highlight how LLMs enable easy connections of NLP pipelines with abstract narrative concepts and opportunities for interdisciplinary collaboration. Challenges remain in attempts to work towards any unified definition or benchmark of narrative related tasks, making model comparison difficult. For future directions, instead of the pursuit of a single, generalised benchmark for 'narrative quality', we believe that progress benefits more from efforts that focus on the following: defining and improving theory-based metrics for individual narrative attributes to incrementally improve model performance; conducting large-scale, theory-driven literary/social/cultural analysis; and creating experiments where outputs can be used to validate or refine narrative theories. This work provides a contextual foundation for more systematic and theoretically informed narrative research in NLP by providing an overview to ongoing research efforts and the broader narrative studies landscape.
+
+---
+
+## Our Interpretation
+
+This survey fills a critical gap by systematically mapping how narratology (the academic study of narrative structure) connects to current LLM-based NLP work in story generation and understanding. Its central contribution is a taxonomy based on Genette's fabula/discourse/narration distinction that classifies what level of narrative each NLP system operates on. For the metanovel project, this provides both a principled decomposition framework for designing multi-agent story generation (assign agents to different narrative levels) and a catalog of which specific narrative theories have been successfully operationalized computationally, guiding theory selection for each pipeline component.
