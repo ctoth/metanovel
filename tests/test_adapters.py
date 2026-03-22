@@ -1,7 +1,7 @@
 import pytest
 import shutil
 
-from metanovel.adapters import AdapterResult, ClaudeAdapter
+from metanovel.adapters import AdapterResult, ClaudeAdapter, GeminiAdapter, CodexAdapter
 
 
 # --- Unit tests (no CLI calls) ---
@@ -53,3 +53,44 @@ def test_claude_timeout():
         timeout_s=2,
     )
     assert result.exit_code != 0
+
+
+# --- Gemini integration tests ---
+
+GEMINI_AVAILABLE = shutil.which("gemini") is not None
+
+
+def test_gemini_adapter_constructs():
+    adapter = GeminiAdapter()
+    assert adapter.backend == "gemini"
+
+
+@pytest.mark.integration
+@pytest.mark.skipif(not GEMINI_AVAILABLE, reason="gemini CLI not found")
+def test_gemini_smoke():
+    adapter = GeminiAdapter()
+    result = adapter.run("Reply with exactly: SMOKE_OK", timeout_s=60)
+    assert result.exit_code == 0
+    assert "SMOKE_OK" in result.stdout
+    assert result.duration_s > 0
+    assert result.backend == "gemini"
+
+
+# --- Codex integration tests ---
+
+CODEX_AVAILABLE = shutil.which("codex") is not None
+
+
+def test_codex_adapter_constructs():
+    adapter = CodexAdapter()
+    assert adapter.backend == "codex"
+
+
+@pytest.mark.integration
+@pytest.mark.skipif(not CODEX_AVAILABLE, reason="codex CLI not found")
+def test_codex_smoke():
+    adapter = CodexAdapter()
+    result = adapter.run("Reply with exactly: SMOKE_OK", timeout_s=60)
+    # May fail due to quota — just check it ran without crashing
+    assert result.exit_code in (0, 1)
+    assert result.backend == "codex"

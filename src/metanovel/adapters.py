@@ -128,8 +128,7 @@ class CodexAdapter(BaseAdapter):
 
         cmd = [
             self._cli, "exec",
-            "-a", "never",
-            "-s", "read-only",
+            "--sandbox", "read-only",
             prompt,
             "-o", output_path,
         ]
