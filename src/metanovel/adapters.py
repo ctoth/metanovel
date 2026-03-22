@@ -99,8 +99,9 @@ class ClaudeAdapter(BaseAdapter):
         self._cli = _resolve_cli("claude")
 
     def run(self, prompt: str, *, timeout_s: int = 120) -> AdapterResult:
-        cmd = [self._cli, "-p", prompt]
-        return self._exec(cmd, timeout_s=timeout_s)
+        # Pipe prompt via stdin to avoid Windows CLI arg length/encoding issues
+        cmd = [self._cli, "-p", "-"]
+        return self._exec(cmd, timeout_s=timeout_s, input_text=prompt)
 
 
 class GeminiAdapter(BaseAdapter):
@@ -110,8 +111,9 @@ class GeminiAdapter(BaseAdapter):
         self._cli = _resolve_cli("gemini")
 
     def run(self, prompt: str, *, timeout_s: int = 120) -> AdapterResult:
-        cmd = [self._cli, "-p", prompt]
-        return self._exec(cmd, timeout_s=timeout_s)
+        # Pipe prompt via stdin to avoid Windows CLI arg length/encoding issues
+        cmd = [self._cli, "-p", "-"]
+        return self._exec(cmd, timeout_s=timeout_s, input_text=prompt)
 
 
 class CodexAdapter(BaseAdapter):
