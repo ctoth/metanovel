@@ -1,0 +1,16 @@
+{
+  "title": "Bringing Stories Alive: Generating Interactive Fiction Worlds",
+  "authors": [
+    "Prithviraj Ammanabrolu",
+    "Wesley Cheung",
+    "Dan Tu",
+    "William Broniec",
+    "Mark O. Riedl"
+  ],
+  "year": "2020",
+  "arxiv_id": "2001.10161",
+  "doi": "10.1609/aiide.v16i1.7400",
+  "abstract": "World building forms the foundation of any task that requires narrative intelligence. In this work, we focus on procedurally generating interactive fiction worlds---text-based worlds that players \"see\" and \"talk to\" using natural language. Generating these worlds requires referencing everyday and thematic commonsense priors in addition to being semantically consistent, interesting, and coherent throughout. Using existing story plots as inspiration, we present a method that first extracts a partial knowledge graph encoding basic information regarding world structure such as locations and objects. This knowledge graph is then automatically completed utilizing thematic knowledge and used to guide a neural language generation model that fleshes out the rest of the world. We perform human participant-based evaluations, testing our neural model's ability to extract and fill-in a knowledge graph and to generate language conditioned on it against rule-based and human-made baselines. Our code is available at https://github.com/rajammanabrolu/WorldGeneration.",
+  "url": "http://arxiv.org/abs/2001.10161v1",
+  "pdf_url": "https://arxiv.org/pdf/2001.10161v1"
+}
