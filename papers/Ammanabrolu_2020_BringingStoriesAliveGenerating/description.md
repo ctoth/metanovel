@@ -1,0 +1,4 @@
+---
+tags: [story-worlds, knowledge-graphs, interactive-fiction, worldbuilding, commonsense]
+---
+This paper presents AskBERT, a pipeline that converts story plots into interactive-fiction worlds by extracting a typed knowledge graph of locations, characters, and objects, completing missing relations with thematic commonsense, and using the graph to guide room/entity description generation. Human studies show that graph quality and game quality depend on both structural coherence and genre resemblance, with thematic commonsense especially important for fairy-tale worlds whose assumptions diverge from everyday reality. For metanovel, it provides a concrete contract for story-world ledgers: extract typed entities and relations from prose, complete underspecified facts using genre/world priors, and condition later prose on that explicit graph.
