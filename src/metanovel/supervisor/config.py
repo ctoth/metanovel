@@ -132,6 +132,9 @@ class RunConfig(BaseModel):
     # Planning knobs.
     act_count: int = 3
     max_chapters_per_frontier: int = 3
+    # H1 ablation arm: False = plan the whole chapter sequence once (DOC-style fixed
+    # outline) instead of the DOME per-chapter frontier replan (paper §6.1 H1 baseline).
+    dynamic_frontier: bool = True
 
     # Stop conditions.
     target_words: int = 6000

@@ -450,22 +450,46 @@ def _run_structured(
     gate_failures = 0
     gates_active = features.use_craft_gate or features.use_state
 
+    # H1 fixed-outline arm: plan the whole chapter sequence ONCE up front (DOC-style)
+    # and consume it without replanning. Default (dynamic_frontier=True) is the DOME
+    # per-chapter replan below. Gate-failure single-chapter replans are retained in
+    # both modes (DOC/Re3 also reranked/retried locally).
+    fixed_frontier = None
+    if not config.dynamic_frontier:
+        fixed_frontier = plan_frontier(
+            roles.get(ROLE_PLANNER),
+            graph=graph,
+            landmarks=landmarks,
+            prior_ledger=ledger if features.use_state else None,
+            accepted_summary=accepted_summary,
+            start_index=(max((c.index for c in chapters), default=0)) + 1,
+            max_chapters=config.chapter_budget,
+            timeout_s=config.timeout_s,
+        )
+        store.write_json("artifacts/fixed-frontier.json", fixed_frontier)
+
     while len(chapters) < config.chapter_budget and total_words < config.target_words:
         start_index = (max((c.index for c in chapters), default=0)) + 1
         # Accumulate cross-chapter n-grams from every accepted chapter so far (A5). Built
         # fresh each iteration so it is correct on resume and its domain allowlist tracks
         # the growing ledger; empty on chapter 1, so single-chapter runs are unaffected.
         echo_index = _build_echo_index(store, chapters, dossier, ledger)
-        frontier = plan_frontier(
-            roles.get(ROLE_PLANNER),
-            graph=graph,
-            landmarks=landmarks,
-            prior_ledger=ledger if features.use_state else None,
-            accepted_summary=accepted_summary,
-            start_index=start_index,
-            max_chapters=config.max_chapters_per_frontier,
-            timeout_s=config.timeout_s,
-        )
+        if fixed_frontier is not None:
+            remaining = [c for c in fixed_frontier.chapters if c.index >= start_index]
+            if not remaining:
+                break  # fixed plan exhausted before the word target — fail loud in result
+            frontier = fixed_frontier.model_copy(update={"chapters": remaining})
+        else:
+            frontier = plan_frontier(
+                roles.get(ROLE_PLANNER),
+                graph=graph,
+                landmarks=landmarks,
+                prior_ledger=ledger if features.use_state else None,
+                accepted_summary=accepted_summary,
+                start_index=start_index,
+                max_chapters=config.max_chapters_per_frontier,
+                timeout_s=config.timeout_s,
+            )
         chapter = frontier.chapters[0]
         landmark = _landmark_for(landmarks, chapter.index, config.chapter_budget)
 

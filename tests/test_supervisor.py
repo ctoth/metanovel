@@ -104,11 +104,15 @@ def _graph_annotation_json() -> str:
 
 
 def _frontier_json() -> str:
+    # Two chapters so a fixed-frontier (H1) run can consume the whole plan; dynamic-mode
+    # tests only ever use chapters[0] (the loop renumbers from start_index each call).
     return json.dumps(
         {
             "chapters": [
                 {"chapter_id": "ch_x", "index": 1, "objective": "open the audit and feel the pressure",
-                 "obligations": ["evt_1"], "entering_tensions": ["a lie surfaces"], "word_budget": 400}
+                 "obligations": ["evt_1"], "entering_tensions": ["a lie surfaces"], "word_budget": 400},
+                {"chapter_id": "ch_y", "index": 2, "objective": "name the fraud and pay the cost",
+                 "obligations": ["evt_2"], "entering_tensions": ["exposure looms"], "word_budget": 400},
             ]
         }
     )
@@ -252,6 +256,18 @@ def _base_config(condition: Condition, **kw) -> RunConfig:
     )
     defaults.update(kw)
     return RunConfig(**defaults)
+
+
+def test_fixed_frontier_plans_once_and_consumes(tmp_path):
+    """H1 arm: dynamic_frontier=False plans one frontier for the whole run and never
+    replans between chapters (gate-failure replans aside)."""
+    fake = RoutingFake()
+    config = _base_config(Condition.FULL, chapter_budget=2, dynamic_frontier=False)
+    result = run_novel(config, "the fraud brief", _factory(fake), tmp_path / "h1")
+    assert result.accepted_count == 2
+    # Exactly ONE frontier call despite two chapters (dynamic mode makes one per chapter).
+    assert fake.schema_calls.get("ChapterFrontier", 0) == 1
+    assert (result.run_dir / "artifacts" / "fixed-frontier.json").exists()
 
 
 # --------------------------------------------------------------------------- #

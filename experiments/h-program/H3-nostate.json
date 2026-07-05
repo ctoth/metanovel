@@ -1,0 +1,6 @@
+{
+  "condition": "FULL",
+  "target_words": 15000,
+  "quality_target": "high",
+  "feature_overrides": {"use_state": false}
+}
