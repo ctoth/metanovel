@@ -39,6 +39,7 @@ from dataclasses import dataclass
 from metanovel.adapters.base import Adapter
 from metanovel.artifacts.discourse import DurationMode, PlanForNarrating
 from metanovel.artifacts.generation import Candidate, CandidateSet, ScenePacket
+from metanovel.evals.echo import EchoIndex, echo_score
 from metanovel.evals.findings import Severity
 from metanovel.evals.runner import analyze
 from metanovel.pipeline._stage import provenance
@@ -100,6 +101,7 @@ class ScoredCandidate:
     findings_penalty_per_1000w: float
     obligation_coverage: float
     length_penalty: float
+    echo_score: float = 0.0
 
 
 @dataclass
@@ -160,11 +162,16 @@ def length_penalty(word_count: int, word_budget: int, duration: DurationMode) ->
 
 @dataclass
 class RerankWeights:
-    """Composite rerank weights (v0 heuristic — tune against benchmark runs)."""
+    """Composite rerank weights (v0 heuristic — tune against benchmark runs).
+
+    `echo` weights the cross-chapter echo penalty (A5); it only bites when an EchoIndex
+    with prior chapters is supplied, so chapter-scale runs (empty index) are unaffected.
+    """
 
     obligation: float = 1.0
     findings: float = 0.15
     length: float = 0.5
+    echo: float = 1.0
 
 
 def score_candidate(
@@ -174,18 +181,26 @@ def score_candidate(
     word_budget: int,
     duration: DurationMode,
     weights: RerankWeights,
+    echo_index: EchoIndex | None = None,
 ) -> ScoredCandidate:
-    """Compute the deterministic composite score for one candidate (higher = better)."""
+    """Compute the deterministic composite score for one candidate (higher = better).
+
+    When `echo_index` carries prior chapters, the candidate's share of already-seen
+    non-domain n-grams (:func:`~metanovel.evals.echo.echo_score`) is subtracted — the
+    structural anti-echo term (A5). Against an empty/absent index it is zero.
+    """
     report = analyze(text)
     wc = report.metrics.word_count
     penalty_sum = sum(_SEVERITY_WEIGHT[f.severity] for f in report.findings)
     per_1000 = penalty_sum * 1000.0 / wc if wc else 0.0
     coverage = obligation_coverage(text, constraints)
     lp = length_penalty(wc, word_budget, duration)
+    echo = echo_score(text, echo_index) if echo_index is not None else 0.0
     composite = (
         weights.obligation * coverage
         - weights.findings * per_1000
         - weights.length * lp
+        - weights.echo * echo
     )
     return ScoredCandidate(
         candidate_id="",  # filled by the caller
@@ -196,6 +211,7 @@ def score_candidate(
         findings_penalty_per_1000w=per_1000,
         obligation_coverage=coverage,
         length_penalty=lp,
+        echo_score=echo,
     )
 
 
@@ -206,6 +222,7 @@ def rerank(
     word_budget: int,
     duration: DurationMode,
     weights: RerankWeights | None = None,
+    echo_index: EchoIndex | None = None,
 ) -> list[ScoredCandidate]:
     """Score `(candidate_id, text)` pairs and return them best-first (deterministic).
 
@@ -220,6 +237,7 @@ def rerank(
             word_budget=word_budget,
             duration=duration,
             weights=w,
+            echo_index=echo_index,
         )
         sc.candidate_id = cid
         scored.append(sc)
@@ -238,6 +256,20 @@ def _ref_or(entity, fallback: str) -> str:
     return entity.name or entity.id
 
 
+def _avoid_echo_block(phrases: list[str]) -> str:
+    """Render the AVOID-ECHO block from prior-chapter repeated phrases (empty -> "")."""
+    if not phrases:
+        return ""
+    listed = "\n".join(f'- "{p}"' for p in phrases)
+    return (
+        "# Phrases already used in earlier chapters — do NOT reuse\n"
+        "These exact phrasings have recurred across prior chapters. They are stylistic "
+        "echoes, not required terminology. Find fresh phrasing; do not reach for any of "
+        "these:\n"
+        f"{listed}\n"
+    )
+
+
 def render_draft_prompt(
     *,
     packet: ScenePacket,
@@ -246,6 +278,7 @@ def render_draft_prompt(
     word_budget: int,
     forbidden_failure_modes: list[str] | None = None,
     variation_directive: str = "",
+    avoid_echo_phrases: list[str] | None = None,
 ) -> str:
     """Render the scene-draft prompt from the packet, discourse plan, and context bundle."""
     obligations = "\n".join(f"- {o}" for o in packet.causal_obligations) or "(none stated)"
@@ -271,6 +304,7 @@ def render_draft_prompt(
         word_budget=str(word_budget),
         context_bundle=bundle.render(),
         variation_directive=variation_directive,
+        avoid_echo=_avoid_echo_block(avoid_echo_phrases or []),
     )
 
 
@@ -302,6 +336,8 @@ def draft_scene(
     n_candidates: int = 4,
     forbidden_failure_modes: list[str] | None = None,
     weights: RerankWeights | None = None,
+    echo_index: EchoIndex | None = None,
+    max_avoid_echo_phrases: int = 15,
     timeout_s: float = 300,
     timestamp: str | None = None,
     model: str | None = None,
@@ -311,9 +347,22 @@ def draft_scene(
     Candidate texts are carried on the returned `ScoredCandidate`s; the `CandidateSet`
     artifact records ids + rerank scores with `ref == candidate_id` (persistence rewrites
     refs to file paths). Raises :class:`DraftingError` if every candidate call fails.
+
+    When `echo_index` carries prior chapters, the top repeated non-domain phrases are
+    injected into each prompt as an AVOID-ECHO block and the rerank subtracts an echo
+    penalty (A5). With no/empty index both are no-ops (chapter-scale runs unaffected).
     """
     if n_candidates < 1:
         raise ValueError(f"n_candidates must be >= 1, got {n_candidates}")
+
+    avoid_phrases: list[str] = []
+    if echo_index is not None and not echo_index.is_empty:
+        avoid_phrases = [
+            phrase
+            for phrase, _count in echo_index.top_phrases(
+                min_n=3, min_count=2, limit=max_avoid_echo_phrases
+            )
+        ]
 
     supports_temp = _adapter_supports_temperature(adapter)
     generated: list[tuple[str, str]] = []
@@ -327,6 +376,7 @@ def draft_scene(
             word_budget=word_budget,
             forbidden_failure_modes=forbidden_failure_modes,
             variation_directive="" if supports_temp else _variation_directive(i),
+            avoid_echo_phrases=avoid_phrases,
         )
         kwargs: dict = {"timeout_s": timeout_s}
         if supports_temp:
@@ -350,6 +400,7 @@ def draft_scene(
         word_budget=word_budget,
         duration=plan.duration,
         weights=weights,
+        echo_index=echo_index,
     )
     chosen_id = scored[0].candidate_id
     candidate_set = CandidateSet(

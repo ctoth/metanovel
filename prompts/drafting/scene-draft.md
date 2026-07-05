@@ -12,7 +12,7 @@ loop catch violations.
 Tokens: {scene_objective} {obligations} {constraints} {state_facts} {active_promises}
 {forbidden_failure_modes} {duration_mode} {duration_guidance} {psychic_distance}
 {psychic_distance_guidance} {focalizer} {order} {reveal_policy} {word_budget}
-{context_bundle} {variation_directive}
+{context_bundle} {variation_directive} {avoid_echo}
 -->
 You are the scene writer inside a novel supervisor. Write ONE scene — not a summary,
 not an outline, the actual prose a reader would read.
@@ -80,6 +80,7 @@ Forbidden failure modes (Q's deal-breakers — any one of these fails the scene)
 11. OVERRIDE: all of the above yield to character voice, genre, and authorial intent. A
     character who speaks in clichés uses clichés; a period narrator uses period diction.
 
+{avoid_echo}
 # Working context
 {context_bundle}
 

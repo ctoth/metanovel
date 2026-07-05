@@ -30,6 +30,7 @@ GRAPH_PATH = "artifacts/graph.json"
 TENSION_PATH = "artifacts/tension.json"
 PROGRESS_PATH = "artifacts/progress.json"
 MANUSCRIPT_PATH = "final/manuscript.md"
+ECHO_INDEX_PATH = "artifacts/echo-index.json"
 
 
 def ledger_path(chapter_id: str) -> str:

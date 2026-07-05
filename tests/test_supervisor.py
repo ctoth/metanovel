@@ -322,6 +322,8 @@ def test_full_two_chapter_run_persists_everything(tmp_path):
         assert (rd / "artifacts" / f"{cid}.ledger.json").exists()
         assert (rd / "artifacts" / f"{cid}.promises.json").exists()
         assert (rd / "metrics" / f"{cid}.verdict.json").exists()
+    # Cross-chapter echo index (A5) is persisted as a diffable artifact.
+    assert (rd / "artifacts" / "echo-index.json").exists()
     # Promise candidates from extraction MUST reach the pool (novella stress-run
     # regression: the pool stayed seeded-empty while facts flowed).
     pool = json.loads((rd / "artifacts" / "ch_2.promises.json").read_text(encoding="utf-8"))

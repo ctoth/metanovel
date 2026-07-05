@@ -28,6 +28,7 @@ from metanovel.artifacts.state import WorldStateLedger
 from metanovel.checks.findings import CheckFinding
 from metanovel.checks.findings import Severity as CheckSeverity
 from metanovel.checks.runner import CheckConfig, check_all
+from metanovel.evals.echo import EchoIndex, echo_score
 from metanovel.evals.findings import Severity as LayerASeverity
 from metanovel.evals.judges.booookscore_pass import booookscore_pass
 from metanovel.evals.judges.protocols import ChapterGateReport
@@ -51,6 +52,10 @@ class DraftingConfig:
     gate_error_free_threshold: float = 0.8
     context_word_budget: int | None = None
     weights: RerankWeights = field(default_factory=RerankWeights)
+    # Advisory cross-chapter echo threshold (A5). echo_score above this raises a gate
+    # WARNING (not a hard fail). Default 0.10 sits just below the Phase 4 novella's worst
+    # chapter (ch5 = 0.102 against ch1-4); ch2-4 (0.048-0.074) stay quiet.
+    echo_warn_threshold: float = 0.10
 
 
 @dataclass
@@ -103,6 +108,7 @@ def draft_chapter(
     story_time: StoryTime | None = None,
     check_config: CheckConfig | None = None,
     config: DraftingConfig | None = None,
+    echo_index: EchoIndex | None = None,
     timeout_s: float = 300,
     timestamp: str | None = None,
     model: str | None = None,
@@ -152,6 +158,7 @@ def draft_chapter(
             n_candidates=cfg.n_candidates,
             forbidden_failure_modes=forbidden,
             weights=cfg.weights,
+            echo_index=echo_index,
             timeout_s=timeout_s,
             timestamp=timestamp,
             model=model,
@@ -221,6 +228,22 @@ def draft_chapter(
             evidence.append(f"symbolic checks: no error-severity findings ({len(check_findings)} total)")
     else:
         evidence.append("symbolic state gate not evaluated (no story_time supplied)")
+
+    # Advisory cross-chapter echo check (A5). This is a WARNING, never a hard fail: a
+    # chapter can legitimately reprise phrasing, and the rerank/avoid-list already push
+    # against echo during drafting. Surfaced so the trajectory is visible in the trail.
+    if echo_index is not None and not echo_index.is_empty:
+        es = echo_score(chapter_text, echo_index)
+        if es >= cfg.echo_warn_threshold:
+            top = "; ".join(f'"{p}" ({c}x)' for p, c in echo_index.top_phrases(limit=5))
+            evidence.append(
+                f"WARNING: cross-chapter echo_score {es:.3f} >= threshold "
+                f"{cfg.echo_warn_threshold:.3f} (top prior echoes: {top})"
+            )
+        else:
+            evidence.append(f"cross-chapter echo_score {es:.3f} OK")
+    else:
+        evidence.append("cross-chapter echo not evaluated (no prior chapters)")
 
     return ChapterResult(
         chapter_id=chapter_plan.chapter_id,

@@ -37,6 +37,7 @@ from metanovel.artifacts.promises import PromiseLedger
 from metanovel.artifacts.state import WorldStateLedger
 from metanovel.drafting import DraftingConfig, DraftingPersistence, draft_chapter
 from metanovel.drafting.chapter_loop import ChapterResult
+from metanovel.evals.echo import EchoIndex, domain_terms_from_run
 from metanovel.evals.findings import Severity as LayerASeverity
 from metanovel.extraction import apply, extract_chapter
 from metanovel.pipeline import (
@@ -51,6 +52,7 @@ from metanovel.pipeline import (
 from .config import ROLE_DRAFTER, ROLE_EXTRACTOR, ROLE_JUDGE, ROLE_PLANNER, Condition, RunConfig
 from .resume import (
     DOSSIER_PATH,
+    ECHO_INDEX_PATH,
     GRAPH_PATH,
     LANDMARKS_PATH,
     MANUSCRIPT_PATH,
@@ -59,6 +61,7 @@ from .resume import (
     AcceptedChapter,
     LandmarkList,
     ProgressRecord,
+    chapter_text_path,
     ledger_path,
     load_resume_state,
     promises_path,
@@ -357,6 +360,7 @@ def _draft_one_chapter(
     ledger: WorldStateLedger | None,
     promises: PromiseLedger | None,
     prior_summaries: list[str],
+    echo_index: EchoIndex | None = None,
 ) -> tuple[ChapterResult, list]:
     """Draft a single chapter with the feature-appropriate adapters/state; return
     (result, scene_packets)."""
@@ -395,9 +399,31 @@ def _draft_one_chapter(
         extract_adapter=extractor,
         story_time=story_time,
         config=draft_cfg,
+        echo_index=echo_index,
         timeout_s=config.timeout_s,
     )
     return result, packet_plan.packets
+
+
+def _build_echo_index(
+    store: RunStore,
+    chapters: list[AcceptedChapter],
+    dossier: PremiseDossier | None,
+    ledger: WorldStateLedger | None,
+) -> EchoIndex:
+    """Build the cross-chapter EchoIndex from the accepted chapters' final prose (A5).
+
+    Rebuilt from ``final/<id>.txt`` rather than reloaded from the persisted artifact so it
+    is always authoritative (and correct on resume); the domain-term allowlist is refreshed
+    from the current dossier + ledger so terminology is exempted. A missing chapter file is
+    skipped (the index stays a best-effort accumulation, never a hard failure).
+    """
+    index = EchoIndex(domain_terms=domain_terms_from_run(dossier=dossier, ledger=ledger))
+    for c in chapters:
+        path = store.run_dir / chapter_text_path(c.chapter_id)
+        if path.exists():
+            index.add_text(path.read_text(encoding="utf-8"))
+    return index
 
 
 def _run_structured(
@@ -426,6 +452,10 @@ def _run_structured(
 
     while len(chapters) < config.chapter_budget and total_words < config.target_words:
         start_index = (max((c.index for c in chapters), default=0)) + 1
+        # Accumulate cross-chapter n-grams from every accepted chapter so far (A5). Built
+        # fresh each iteration so it is correct on resume and its domain allowlist tracks
+        # the growing ledger; empty on chapter 1, so single-chapter runs are unaffected.
+        echo_index = _build_echo_index(store, chapters, dossier, ledger)
         frontier = plan_frontier(
             roles.get(ROLE_PLANNER),
             graph=graph,
@@ -442,6 +472,7 @@ def _run_structured(
         result, _ = _draft_one_chapter(
             config, chapter, roles=roles, dossier=dossier, landmark=landmark,
             ledger=ledger, promises=promises, prior_summaries=prior_summaries,
+            echo_index=echo_index,
         )
         gate_failed = False
 
@@ -471,6 +502,7 @@ def _run_structured(
             result2, _ = _draft_one_chapter(
                 config, chapter2, roles=roles, dossier=dossier, landmark=landmark,
                 ledger=ledger, promises=promises, prior_summaries=prior_summaries,
+                echo_index=echo_index,
             )
             result, gate_failed = _accept_best(result, result2)
             if gate_failed:
@@ -526,6 +558,10 @@ def _run_structured(
         persistence.persist_chapter(result, ledger=ledger if features.use_state else None)
         if features.use_promises and promises is not None:
             store.write_json(promises_path(result.chapter_id), promises)
+        # Fold the accepted chapter into the echo index and persist the diffable snapshot
+        # (A5). Rebuilt from text next iteration, so this artifact is for inspection.
+        echo_index.add_text(result.text)
+        store.write_json(ECHO_INDEX_PATH, echo_index.to_json_dict())
 
         words = len(result.text.split())
         total_words += words
