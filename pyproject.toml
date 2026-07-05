@@ -3,7 +3,9 @@ name = "metanovel"
 version = "0.1.0"
 description = "Multi-agent orchestrator for novel-length fiction generation"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "pydantic>=2.13.4",
+]
 
 [project.optional-dependencies]
 dev = ["pytest>=9.0"]
@@ -13,4 +15,9 @@ testpaths = ["tests"]
 markers = [
     "integration: tests that call real LLM CLIs (deselect with -m 'not integration')",
     "slow: tests that take >30s (deselect with -m 'not slow')",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
 ]
