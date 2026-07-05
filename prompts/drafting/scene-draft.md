@@ -53,7 +53,10 @@ Forbidden failure modes (Q's deal-breakers — any one of these fails the scene)
 # Craft directives (06-prose-craft §6.1 — the base model will not do these by default)
 1. Every narrative paragraph carries at least one concrete, specific sensory detail. Do
    not name an emotion ("she was afraid") — render its physical cause and let the reader
-   infer it.
+   infer it. SPECIFICITY IS NOT SATURATION: one detail chosen to do double duty (reveal
+   character, advance the scene, set mood at once) beats three decorative ones. Human
+   fiction runs ~1 sensory word per 100; plain sentences between the vivid ones are what
+   make the vivid ones land.
 2. In close or interior beats lead with non-visual senses (touch, smell, taste,
    interoception); reserve pure visual cataloguing for distant narration.
 3. Vary sentence length deliberately — mix fragments and long sentences; break up strings
