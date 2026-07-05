@@ -61,3 +61,30 @@ class RunLogger:
         }
         with open(self.run_dir / "events.jsonl", "a") as f:
             f.write(json.dumps(event) + "\n")
+
+    def path(self, relpath: str) -> Path:
+        """Absolute path for `relpath` under the run directory, creating parent dirs."""
+        target = self.run_dir / relpath
+        target.parent.mkdir(parents=True, exist_ok=True)
+        return target
+
+    def write_text(self, relpath: str, text: str) -> Path:
+        """Write `text` to `relpath` under the run directory (UTF-8); returns the path."""
+        target = self.path(relpath)
+        target.write_text(text, encoding="utf-8")
+        return target
+
+    def write_json(self, relpath: str, obj: object) -> Path:
+        """Write a pydantic model or JSON-serializable object to `relpath` (indented UTF-8).
+
+        A pydantic ``BaseModel`` (anything exposing ``model_dump_json``) is serialized via
+        that method so artifact schemas round-trip exactly; anything else goes through
+        ``json.dumps``.
+        """
+        target = self.path(relpath)
+        dumper = getattr(obj, "model_dump_json", None)
+        if callable(dumper):
+            target.write_text(dumper(indent=2), encoding="utf-8")
+        else:
+            target.write_text(json.dumps(obj, indent=2) + "\n", encoding="utf-8")
+        return target
