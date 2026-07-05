@@ -1,0 +1,985 @@
+{
+  "combined": {
+    "n_documents": 180,
+    "total_words": 694231,
+    "sources": [
+      "pd:heart-of-darkness#000",
+      "pd:heart-of-darkness#001",
+      "pd:heart-of-darkness#002",
+      "pd:heart-of-darkness#003",
+      "pd:heart-of-darkness#004",
+      "pd:heart-of-darkness#005",
+      "pd:heart-of-darkness#006",
+      "pd:heart-of-darkness#007",
+      "pd:heart-of-darkness#008",
+      "pd:heart-of-darkness#009",
+      "pd:heart-of-darkness#010",
+      "pd:heart-of-darkness#011",
+      "pd:heart-of-darkness#012",
+      "pd:hound-of-baskervilles#000",
+      "pd:hound-of-baskervilles#001",
+      "pd:hound-of-baskervilles#002",
+      "pd:hound-of-baskervilles#003",
+      "pd:hound-of-baskervilles#004",
+      "pd:hound-of-baskervilles#005",
+      "pd:hound-of-baskervilles#006",
+      "pd:hound-of-baskervilles#007",
+      "pd:hound-of-baskervilles#008",
+      "pd:hound-of-baskervilles#009",
+      "pd:hound-of-baskervilles#010",
+      "pd:hound-of-baskervilles#011",
+      "pd:hound-of-baskervilles#012",
+      "pd:hound-of-baskervilles#013",
+      "pd:hound-of-baskervilles#014",
+      "pd:hound-of-baskervilles#015",
+      "pd:hound-of-baskervilles#016",
+      "pd:hound-of-baskervilles#017",
+      "pd:hound-of-baskervilles#018",
+      "pd:hound-of-baskervilles#019",
+      "pd:pride-and-prejudice#000",
+      "pd:pride-and-prejudice#001",
+      "pd:pride-and-prejudice#002",
+      "pd:pride-and-prejudice#003",
+      "pd:pride-and-prejudice#004",
+      "pd:pride-and-prejudice#005",
+      "pd:pride-and-prejudice#006",
+      "pd:pride-and-prejudice#007",
+      "pd:pride-and-prejudice#008",
+      "pd:pride-and-prejudice#009",
+      "pd:pride-and-prejudice#010",
+      "pd:pride-and-prejudice#011",
+      "pd:pride-and-prejudice#012",
+      "pd:pride-and-prejudice#013",
+      "pd:pride-and-prejudice#014",
+      "pd:pride-and-prejudice#015",
+      "pd:pride-and-prejudice#016",
+      "pd:pride-and-prejudice#017",
+      "pd:pride-and-prejudice#018",
+      "pd:pride-and-prejudice#019",
+      "pd:pride-and-prejudice#020",
+      "pd:pride-and-prejudice#021",
+      "pd:pride-and-prejudice#022",
+      "pd:pride-and-prejudice#023",
+      "pd:pride-and-prejudice#024",
+      "pd:pride-and-prejudice#025",
+      "pd:pride-and-prejudice#026",
+      "pd:pride-and-prejudice#027",
+      "pd:pride-and-prejudice#028",
+      "pd:pride-and-prejudice#029",
+      "pd:pride-and-prejudice#030",
+      "pd:pride-and-prejudice#031",
+      "pd:pride-and-prejudice#032",
+      "pd:pride-and-prejudice#033",
+      "pd:pride-and-prejudice#034",
+      "pd:pride-and-prejudice#035",
+      "pd:pride-and-prejudice#036",
+      "pd:pride-and-prejudice#037",
+      "pd:pride-and-prejudice#038",
+      "pd:pride-and-prejudice#039",
+      "pd:pride-and-prejudice#040",
+      "pd:pride-and-prejudice#041",
+      "thrawn:heir-to-the-empire/004-chapter-1",
+      "thrawn:heir-to-the-empire/005-chapter-2",
+      "thrawn:heir-to-the-empire/006-chapter-3",
+      "thrawn:heir-to-the-empire/007-chapter-4",
+      "thrawn:heir-to-the-empire/008-chapter-5",
+      "thrawn:heir-to-the-empire/009-chapter-6",
+      "thrawn:heir-to-the-empire/010-chapter-7",
+      "thrawn:heir-to-the-empire/011-chapter-8",
+      "thrawn:heir-to-the-empire/012-chapter-9",
+      "thrawn:heir-to-the-empire/013-chapter-10",
+      "thrawn:heir-to-the-empire/014-chapter-11",
+      "thrawn:heir-to-the-empire/015-chapter-12",
+      "thrawn:heir-to-the-empire/016-chapter-13",
+      "thrawn:heir-to-the-empire/017-chapter-14",
+      "thrawn:heir-to-the-empire/018-chapter-15",
+      "thrawn:heir-to-the-empire/019-chapter-16",
+      "thrawn:heir-to-the-empire/020-chapter-17",
+      "thrawn:heir-to-the-empire/021-chapter-18",
+      "thrawn:heir-to-the-empire/022-chapter-19",
+      "thrawn:heir-to-the-empire/023-chapter-20",
+      "thrawn:heir-to-the-empire/024-chapter-21",
+      "thrawn:heir-to-the-empire/025-chapter-22",
+      "thrawn:heir-to-the-empire/026-chapter-23",
+      "thrawn:heir-to-the-empire/027-chapter-24",
+      "thrawn:heir-to-the-empire/028-chapter-25",
+      "thrawn:heir-to-the-empire/029-chapter-26",
+      "thrawn:heir-to-the-empire/030-chapter-27",
+      "thrawn:heir-to-the-empire/031-chapter-28",
+      "thrawn:heir-to-the-empire/032-chapter-29",
+      "thrawn:heir-to-the-empire/033-chapter-30",
+      "thrawn:heir-to-the-empire/034-chapter-31",
+      "thrawn:heir-to-the-empire/035-chapter-32",
+      "thrawn:heir-to-the-empire/039-excerpt-from-star-wars-the-thrawn-trilogy-dark-force-rising",
+      "thrawn:heir-to-the-empire/040-introduction-to-the-old-republic-era",
+      "thrawn:heir-to-the-empire/041-introduction-to-the-rise-of-the-empire-era",
+      "thrawn:heir-to-the-empire/042-introduction-to-the-rebellion-era",
+      "thrawn:heir-to-the-empire/043-introduction-to-the-new-republic-era",
+      "thrawn:heir-to-the-empire/044-introduction-to-the-new-jedi-order-era",
+      "thrawn:heir-to-the-empire/045-introduction-to-the-legacy-era",
+      "thrawn:heir-to-the-empire/046-star-wars-novels-timeline",
+      "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/001-chapter-1",
+      "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/002-chapter-2",
+      "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/003-chapter-3",
+      "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/004-chapter-4",
+      "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/005-chapter-5",
+      "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/006-chapter-6",
+      "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/007-chapter-7",
+      "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/008-chapter-8",
+      "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/009-chapter-9",
+      "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/010-chapter-10",
+      "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/011-chapter-11",
+      "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/012-chapter-12",
+      "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/013-chapter-13",
+      "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/014-chapter-14",
+      "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/015-chapter-15",
+      "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/016-chapter-16",
+      "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/017-chapter-17",
+      "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/018-chapter-18",
+      "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/019-chapter-19",
+      "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/020-chapter-20",
+      "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/021-chapter-21",
+      "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/023-chapter-23",
+      "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/024-chapter-24",
+      "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/025-chapter-25",
+      "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/026-chapter-26",
+      "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/027-chapter-27",
+      "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/028-chapter-28",
+      "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/029-chapter-29",
+      "thrawn:the-last-command/004-chapter-1",
+      "thrawn:the-last-command/005-chapter-2",
+      "thrawn:the-last-command/006-chapter-3",
+      "thrawn:the-last-command/007-chapter-4",
+      "thrawn:the-last-command/008-chapter-5",
+      "thrawn:the-last-command/009-chapter-6",
+      "thrawn:the-last-command/010-chapter-7",
+      "thrawn:the-last-command/011-chapter-8",
+      "thrawn:the-last-command/012-chapter-9",
+      "thrawn:the-last-command/013-chapter-10",
+      "thrawn:the-last-command/014-chapter-11",
+      "thrawn:the-last-command/015-chapter-12",
+      "thrawn:the-last-command/016-chapter-13",
+      "thrawn:the-last-command/017-chapter-14",
+      "thrawn:the-last-command/018-chapter-15",
+      "thrawn:the-last-command/019-chapter-16",
+      "thrawn:the-last-command/020-chapter-17",
+      "thrawn:the-last-command/021-chapter-18",
+      "thrawn:the-last-command/022-chapter-19",
+      "thrawn:the-last-command/023-chapter-20",
+      "thrawn:the-last-command/024-chapter-21",
+      "thrawn:the-last-command/025-chapter-22",
+      "thrawn:the-last-command/026-chapter-23",
+      "thrawn:the-last-command/027-chapter-24",
+      "thrawn:the-last-command/028-chapter-25",
+      "thrawn:the-last-command/029-chapter-26",
+      "thrawn:the-last-command/030-chapter-27",
+      "thrawn:the-last-command/031-chapter-28",
+      "thrawn:the-last-command/032-chapter-29",
+      "thrawn:the-last-command/036-excerpt-from-star-wars-choices-of-one",
+      "thrawn:the-last-command/037-introduction-to-the-old-republic-era",
+      "thrawn:the-last-command/038-introduction-to-the-rise-of-the-empire-era",
+      "thrawn:the-last-command/039-introduction-to-the-rebellion-era",
+      "thrawn:the-last-command/040-introduction-to-the-new-republic-era",
+      "thrawn:the-last-command/041-introduction-to-the-new-jedi-order-era",
+      "thrawn:the-last-command/042-introduction-to-the-legacy-era",
+      "thrawn:the-last-command/043-star-wars-novels-timeline"
+    ],
+    "metric_bands": {
+      "sentence_length_mean": {
+        "p10": 9.975009429929338,
+        "p50": 12.578686839012926,
+        "p90": 20.553598704003704,
+        "mean": 14.260361359915729,
+        "n": 180
+      },
+      "sentence_length_std": {
+        "p10": 6.930908826576992,
+        "p50": 9.095911394320272,
+        "p90": 16.5969565776568,
+        "mean": 10.586138319657062,
+        "n": 180
+      },
+      "sentence_length_cv": {
+        "p10": 0.6537439412372384,
+        "p50": 0.7315077247275938,
+        "p90": 0.8327702861702373,
+        "mean": 0.7361355914715457,
+        "n": 180
+      },
+      "paragraph_length_mean": {
+        "p10": 27.8768268963601,
+        "p50": 35.01719576719577,
+        "p90": 85.29611486486482,
+        "mean": 53.67312905510392,
+        "n": 180
+      },
+      "paragraph_length_std": {
+        "p10": 19.88161818225454,
+        "p50": 27.860207455726623,
+        "p90": 93.58173332282662,
+        "mean": 51.998729338223185,
+        "n": 180
+      },
+      "distinct_1": {
+        "p10": 0.2633656737843218,
+        "p50": 0.29454609860803443,
+        "p90": 0.3535727056439266,
+        "mean": 0.30203624913717503,
+        "n": 180
+      },
+      "distinct_2": {
+        "p10": 0.792389068468998,
+        "p50": 0.8243476503962359,
+        "p90": 0.8523511141927107,
+        "mean": 0.8249341595099242,
+        "n": 180
+      },
+      "distinct_3": {
+        "p10": 0.964370235894775,
+        "p50": 0.974954120082308,
+        "p90": 0.9828430256549376,
+        "mean": 0.9725067201785828,
+        "n": 180
+      },
+      "repetition_1": {
+        "p10": 0.6464272943560735,
+        "p50": 0.7054539013919656,
+        "p90": 0.7366343262156783,
+        "mean": 0.6979637508628249,
+        "n": 180
+      },
+      "repetition_2": {
+        "p10": 0.14764888580728933,
+        "p50": 0.17565234960376408,
+        "p90": 0.20761093153100207,
+        "mean": 0.17506584049007576,
+        "n": 180
+      },
+      "repetition_3": {
+        "p10": 0.017156974345062293,
+        "p50": 0.025045879917692082,
+        "p90": 0.03562976410522495,
+        "mean": 0.02749327982141733,
+        "n": 180
+      },
+      "type_token_ratio": {
+        "p10": 0.2633656737843218,
+        "p50": 0.29454609860803443,
+        "p90": 0.3535727056439266,
+        "mean": 0.30203624913717503,
+        "n": 180
+      },
+      "dialogue_ratio": {
+        "p10": 0.15953279859764857,
+        "p50": 0.42889851861866346,
+        "p90": 0.6277866760119759,
+        "mean": 0.4159485689232187,
+        "n": 180
+      },
+      "adverb_density": {
+        "p10": 0.012561441835062807,
+        "p50": 0.018383581752392894,
+        "p90": 0.022694339675738286,
+        "mean": 0.01788114683298334,
+        "n": 180
+      },
+      "emotion_word_density": {
+        "p10": 0.0008423787205146682,
+        "p50": 0.002260236188296829,
+        "p90": 0.007062175971283834,
+        "mean": 0.0031050152377865734,
+        "n": 180
+      },
+      "sensory_word_density": {
+        "p10": 0.002329916494319631,
+        "p50": 0.00911411685937091,
+        "p90": 0.015254199008142226,
+        "mean": 0.009017462727313368,
+        "n": 180
+      }
+    },
+    "detector_rate_bands": {
+      "T1.1": {
+        "p10": 0.0,
+        "p50": 1.003848112422927,
+        "p90": 2.8039982589580035,
+        "mean": 1.2677563187481147,
+        "n": 180
+      },
+      "T1.2": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 0.0,
+        "mean": 0.01255118501676512,
+        "n": 180
+      },
+      "T1.3": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 0.5765904285988852,
+        "mean": 0.1621418189586317,
+        "n": 180
+      },
+      "T1.4": {
+        "p10": 0.0,
+        "p50": 0.24186738822649573,
+        "p90": 0.6649378547868802,
+        "mean": 0.2683296631797695,
+        "n": 180
+      },
+      "T1.5": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 0.153495713826975,
+        "mean": 0.03125288336409432,
+        "n": 180
+      },
+      "T1.6": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 0.3283866936428874,
+        "mean": 0.12192013766340351,
+        "n": 180
+      },
+      "T1.7": {
+        "p10": 2.411091259458938,
+        "p50": 4.3774287317585205,
+        "p90": 9.986500213857997,
+        "mean": 5.477496162266643,
+        "n": 180
+      },
+      "T2.1": {
+        "p10": 0.38680398354390605,
+        "p50": 1.1938906324341998,
+        "p90": 4.096750371285108,
+        "mean": 1.9427141797741672,
+        "n": 180
+      },
+      "T2.2": {
+        "p10": 0.0,
+        "p50": 0.6709158000670916,
+        "p90": 1.5725329583084713,
+        "mean": 0.7957064211036783,
+        "n": 180
+      },
+      "T2.5": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 0.335064584668308,
+        "mean": 0.11014327978444519,
+        "n": 180
+      },
+      "T2.6": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 0.0,
+        "mean": 0.002457004065666789,
+        "n": 180
+      },
+      "T2.8": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 0.36983300799649316,
+        "mean": 0.10995261972941892,
+        "n": 180
+      }
+    },
+    "spacy_available": false
+  },
+  "groups": {
+    "thrawn": {
+      "n_documents": 105,
+      "total_words": 468839,
+      "sources": [
+        "thrawn:heir-to-the-empire/004-chapter-1",
+        "thrawn:heir-to-the-empire/005-chapter-2",
+        "thrawn:heir-to-the-empire/006-chapter-3",
+        "thrawn:heir-to-the-empire/007-chapter-4",
+        "thrawn:heir-to-the-empire/008-chapter-5",
+        "thrawn:heir-to-the-empire/009-chapter-6",
+        "thrawn:heir-to-the-empire/010-chapter-7",
+        "thrawn:heir-to-the-empire/011-chapter-8",
+        "thrawn:heir-to-the-empire/012-chapter-9",
+        "thrawn:heir-to-the-empire/013-chapter-10",
+        "thrawn:heir-to-the-empire/014-chapter-11",
+        "thrawn:heir-to-the-empire/015-chapter-12",
+        "thrawn:heir-to-the-empire/016-chapter-13",
+        "thrawn:heir-to-the-empire/017-chapter-14",
+        "thrawn:heir-to-the-empire/018-chapter-15",
+        "thrawn:heir-to-the-empire/019-chapter-16",
+        "thrawn:heir-to-the-empire/020-chapter-17",
+        "thrawn:heir-to-the-empire/021-chapter-18",
+        "thrawn:heir-to-the-empire/022-chapter-19",
+        "thrawn:heir-to-the-empire/023-chapter-20",
+        "thrawn:heir-to-the-empire/024-chapter-21",
+        "thrawn:heir-to-the-empire/025-chapter-22",
+        "thrawn:heir-to-the-empire/026-chapter-23",
+        "thrawn:heir-to-the-empire/027-chapter-24",
+        "thrawn:heir-to-the-empire/028-chapter-25",
+        "thrawn:heir-to-the-empire/029-chapter-26",
+        "thrawn:heir-to-the-empire/030-chapter-27",
+        "thrawn:heir-to-the-empire/031-chapter-28",
+        "thrawn:heir-to-the-empire/032-chapter-29",
+        "thrawn:heir-to-the-empire/033-chapter-30",
+        "thrawn:heir-to-the-empire/034-chapter-31",
+        "thrawn:heir-to-the-empire/035-chapter-32",
+        "thrawn:heir-to-the-empire/039-excerpt-from-star-wars-the-thrawn-trilogy-dark-force-rising",
+        "thrawn:heir-to-the-empire/040-introduction-to-the-old-republic-era",
+        "thrawn:heir-to-the-empire/041-introduction-to-the-rise-of-the-empire-era",
+        "thrawn:heir-to-the-empire/042-introduction-to-the-rebellion-era",
+        "thrawn:heir-to-the-empire/043-introduction-to-the-new-republic-era",
+        "thrawn:heir-to-the-empire/044-introduction-to-the-new-jedi-order-era",
+        "thrawn:heir-to-the-empire/045-introduction-to-the-legacy-era",
+        "thrawn:heir-to-the-empire/046-star-wars-novels-timeline",
+        "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/001-chapter-1",
+        "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/002-chapter-2",
+        "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/003-chapter-3",
+        "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/004-chapter-4",
+        "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/005-chapter-5",
+        "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/006-chapter-6",
+        "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/007-chapter-7",
+        "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/008-chapter-8",
+        "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/009-chapter-9",
+        "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/010-chapter-10",
+        "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/011-chapter-11",
+        "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/012-chapter-12",
+        "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/013-chapter-13",
+        "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/014-chapter-14",
+        "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/015-chapter-15",
+        "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/016-chapter-16",
+        "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/017-chapter-17",
+        "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/018-chapter-18",
+        "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/019-chapter-19",
+        "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/020-chapter-20",
+        "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/021-chapter-21",
+        "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/023-chapter-23",
+        "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/024-chapter-24",
+        "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/025-chapter-25",
+        "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/026-chapter-26",
+        "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/027-chapter-27",
+        "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/028-chapter-28",
+        "thrawn:star-wars-thrawn-trilogy-dark-force-rising-02/029-chapter-29",
+        "thrawn:the-last-command/004-chapter-1",
+        "thrawn:the-last-command/005-chapter-2",
+        "thrawn:the-last-command/006-chapter-3",
+        "thrawn:the-last-command/007-chapter-4",
+        "thrawn:the-last-command/008-chapter-5",
+        "thrawn:the-last-command/009-chapter-6",
+        "thrawn:the-last-command/010-chapter-7",
+        "thrawn:the-last-command/011-chapter-8",
+        "thrawn:the-last-command/012-chapter-9",
+        "thrawn:the-last-command/013-chapter-10",
+        "thrawn:the-last-command/014-chapter-11",
+        "thrawn:the-last-command/015-chapter-12",
+        "thrawn:the-last-command/016-chapter-13",
+        "thrawn:the-last-command/017-chapter-14",
+        "thrawn:the-last-command/018-chapter-15",
+        "thrawn:the-last-command/019-chapter-16",
+        "thrawn:the-last-command/020-chapter-17",
+        "thrawn:the-last-command/021-chapter-18",
+        "thrawn:the-last-command/022-chapter-19",
+        "thrawn:the-last-command/023-chapter-20",
+        "thrawn:the-last-command/024-chapter-21",
+        "thrawn:the-last-command/025-chapter-22",
+        "thrawn:the-last-command/026-chapter-23",
+        "thrawn:the-last-command/027-chapter-24",
+        "thrawn:the-last-command/028-chapter-25",
+        "thrawn:the-last-command/029-chapter-26",
+        "thrawn:the-last-command/030-chapter-27",
+        "thrawn:the-last-command/031-chapter-28",
+        "thrawn:the-last-command/032-chapter-29",
+        "thrawn:the-last-command/036-excerpt-from-star-wars-choices-of-one",
+        "thrawn:the-last-command/037-introduction-to-the-old-republic-era",
+        "thrawn:the-last-command/038-introduction-to-the-rise-of-the-empire-era",
+        "thrawn:the-last-command/039-introduction-to-the-rebellion-era",
+        "thrawn:the-last-command/040-introduction-to-the-new-republic-era",
+        "thrawn:the-last-command/041-introduction-to-the-new-jedi-order-era",
+        "thrawn:the-last-command/042-introduction-to-the-legacy-era",
+        "thrawn:the-last-command/043-star-wars-novels-timeline"
+      ],
+      "metric_bands": {
+        "sentence_length_mean": {
+          "p10": 9.728050974512744,
+          "p50": 11.194986072423399,
+          "p90": 13.314686555130015,
+          "mean": 11.307473816580014,
+          "n": 105
+        },
+        "sentence_length_std": {
+          "p10": 6.828159021839435,
+          "p50": 7.863339264148758,
+          "p90": 9.527005310250264,
+          "mean": 8.031975768315473,
+          "n": 105
+        },
+        "sentence_length_cv": {
+          "p10": 0.6540617274025118,
+          "p50": 0.7119023536022886,
+          "p90": 0.7593246503805995,
+          "mean": 0.7087910257741605,
+          "n": 105
+        },
+        "paragraph_length_mean": {
+          "p10": 26.846108248597876,
+          "p50": 31.66046511627907,
+          "p90": 38.38409356725146,
+          "mean": 31.808749662666703,
+          "n": 105
+        },
+        "paragraph_length_std": {
+          "p10": 18.76882958034402,
+          "p50": 23.15601586610261,
+          "p90": 28.262993138213815,
+          "mean": 23.24237108222327,
+          "n": 105
+        },
+        "distinct_1": {
+          "p10": 0.2540514664992154,
+          "p50": 0.2847046945986875,
+          "p90": 0.3678812862372749,
+          "mean": 0.29902140584046905,
+          "n": 105
+        },
+        "distinct_2": {
+          "p10": 0.7862469097809919,
+          "p50": 0.8168544013350021,
+          "p90": 0.8642428699287571,
+          "mean": 0.820655391776722,
+          "n": 105
+        },
+        "distinct_3": {
+          "p10": 0.9616809227128194,
+          "p50": 0.9715316760224539,
+          "p90": 0.9804034089268134,
+          "mean": 0.968700625526608,
+          "n": 105
+        },
+        "repetition_1": {
+          "p10": 0.6321187137627251,
+          "p50": 0.7152953054013125,
+          "p90": 0.7459485335007847,
+          "mean": 0.700978594159531,
+          "n": 105
+        },
+        "repetition_2": {
+          "p10": 0.135757130071243,
+          "p50": 0.1831455986649979,
+          "p90": 0.21375309021900807,
+          "mean": 0.17934460822327802,
+          "n": 105
+        },
+        "repetition_3": {
+          "p10": 0.019596591073186634,
+          "p50": 0.02846832397754606,
+          "p90": 0.03831907728718067,
+          "mean": 0.031299374473392025,
+          "n": 105
+        },
+        "type_token_ratio": {
+          "p10": 0.2540514664992154,
+          "p50": 0.2847046945986875,
+          "p90": 0.3678812862372749,
+          "mean": 0.29902140584046905,
+          "n": 105
+        },
+        "dialogue_ratio": {
+          "p10": 0.1892891419776694,
+          "p50": 0.4025844930417495,
+          "p90": 0.5513294327024858,
+          "mean": 0.3822635490486679,
+          "n": 105
+        },
+        "adverb_density": {
+          "p10": 0.013740933769758545,
+          "p50": 0.019574707787635544,
+          "p90": 0.02326730720357733,
+          "mean": 0.01876330778642265,
+          "n": 105
+        },
+        "emotion_word_density": {
+          "p10": 0.0006992746063112933,
+          "p50": 0.0014381591562799617,
+          "p90": 0.0029660631025669537,
+          "mean": 0.0016698449546449987,
+          "n": 105
+        },
+        "sensory_word_density": {
+          "p10": 0.00681710320279518,
+          "p50": 0.010797016097369454,
+          "p90": 0.015221684165468721,
+          "mean": 0.011019014308304462,
+          "n": 105
+        }
+      },
+      "detector_rate_bands": {
+        "T1.1": {
+          "p10": 0.7602746010255386,
+          "p50": 1.909798736594682,
+          "p90": 3.068149772834091,
+          "mean": 1.8784813000912022,
+          "n": 105
+        },
+        "T1.2": {
+          "p10": 0.0,
+          "p50": 0.0,
+          "p90": 0.0,
+          "mean": 0.015192626694803365,
+          "n": 105
+        },
+        "T1.3": {
+          "p10": 0.0,
+          "p50": 0.0,
+          "p90": 0.31456451510473515,
+          "mean": 0.10814135014305244,
+          "n": 105
+        },
+        "T1.4": {
+          "p10": 0.0,
+          "p50": 0.21367521367521367,
+          "p90": 0.6728437961370632,
+          "mean": 0.25847562814242386,
+          "n": 105
+        },
+        "T1.5": {
+          "p10": 0.0,
+          "p50": 0.0,
+          "p90": 0.18985970494274002,
+          "mean": 0.037738208248145506,
+          "n": 105
+        },
+        "T1.6": {
+          "p10": 0.0,
+          "p50": 0.0,
+          "p90": 0.31456451510473515,
+          "mean": 0.15646689780675516,
+          "n": 105
+        },
+        "T1.7": {
+          "p10": 2.116805318047303,
+          "p50": 3.318813524165111,
+          "p90": 4.888492253587438,
+          "mean": 3.5424212932974446,
+          "n": 105
+        },
+        "T2.1": {
+          "p10": 0.38929058796237087,
+          "p50": 0.954653937947494,
+          "p90": 1.937546939631914,
+          "mean": 1.0926928365035895,
+          "n": 105
+        },
+        "T2.2": {
+          "p10": 0.23328557103015168,
+          "p50": 0.8032128514056225,
+          "p90": 1.7024421411271704,
+          "mean": 0.922039382589148,
+          "n": 105
+        },
+        "T2.5": {
+          "p10": 0.0,
+          "p50": 0.0,
+          "p90": 0.0,
+          "mean": 0.04885370222733398,
+          "n": 105
+        },
+        "T2.6": {
+          "p10": 0.0,
+          "p50": 0.0,
+          "p90": 0.0,
+          "mean": 0.004212006969714495,
+          "n": 105
+        },
+        "T2.8": {
+          "p10": 0.0,
+          "p50": 0.0,
+          "p90": 0.397835780108844,
+          "mean": 0.10432697342839621,
+          "n": 105
+        }
+      },
+      "spacy_available": false
+    },
+    "public-domain": {
+      "n_documents": 75,
+      "total_words": 225392,
+      "sources": [
+        "pd:heart-of-darkness#000",
+        "pd:heart-of-darkness#001",
+        "pd:heart-of-darkness#002",
+        "pd:heart-of-darkness#003",
+        "pd:heart-of-darkness#004",
+        "pd:heart-of-darkness#005",
+        "pd:heart-of-darkness#006",
+        "pd:heart-of-darkness#007",
+        "pd:heart-of-darkness#008",
+        "pd:heart-of-darkness#009",
+        "pd:heart-of-darkness#010",
+        "pd:heart-of-darkness#011",
+        "pd:heart-of-darkness#012",
+        "pd:hound-of-baskervilles#000",
+        "pd:hound-of-baskervilles#001",
+        "pd:hound-of-baskervilles#002",
+        "pd:hound-of-baskervilles#003",
+        "pd:hound-of-baskervilles#004",
+        "pd:hound-of-baskervilles#005",
+        "pd:hound-of-baskervilles#006",
+        "pd:hound-of-baskervilles#007",
+        "pd:hound-of-baskervilles#008",
+        "pd:hound-of-baskervilles#009",
+        "pd:hound-of-baskervilles#010",
+        "pd:hound-of-baskervilles#011",
+        "pd:hound-of-baskervilles#012",
+        "pd:hound-of-baskervilles#013",
+        "pd:hound-of-baskervilles#014",
+        "pd:hound-of-baskervilles#015",
+        "pd:hound-of-baskervilles#016",
+        "pd:hound-of-baskervilles#017",
+        "pd:hound-of-baskervilles#018",
+        "pd:hound-of-baskervilles#019",
+        "pd:pride-and-prejudice#000",
+        "pd:pride-and-prejudice#001",
+        "pd:pride-and-prejudice#002",
+        "pd:pride-and-prejudice#003",
+        "pd:pride-and-prejudice#004",
+        "pd:pride-and-prejudice#005",
+        "pd:pride-and-prejudice#006",
+        "pd:pride-and-prejudice#007",
+        "pd:pride-and-prejudice#008",
+        "pd:pride-and-prejudice#009",
+        "pd:pride-and-prejudice#010",
+        "pd:pride-and-prejudice#011",
+        "pd:pride-and-prejudice#012",
+        "pd:pride-and-prejudice#013",
+        "pd:pride-and-prejudice#014",
+        "pd:pride-and-prejudice#015",
+        "pd:pride-and-prejudice#016",
+        "pd:pride-and-prejudice#017",
+        "pd:pride-and-prejudice#018",
+        "pd:pride-and-prejudice#019",
+        "pd:pride-and-prejudice#020",
+        "pd:pride-and-prejudice#021",
+        "pd:pride-and-prejudice#022",
+        "pd:pride-and-prejudice#023",
+        "pd:pride-and-prejudice#024",
+        "pd:pride-and-prejudice#025",
+        "pd:pride-and-prejudice#026",
+        "pd:pride-and-prejudice#027",
+        "pd:pride-and-prejudice#028",
+        "pd:pride-and-prejudice#029",
+        "pd:pride-and-prejudice#030",
+        "pd:pride-and-prejudice#031",
+        "pd:pride-and-prejudice#032",
+        "pd:pride-and-prejudice#033",
+        "pd:pride-and-prejudice#034",
+        "pd:pride-and-prejudice#035",
+        "pd:pride-and-prejudice#036",
+        "pd:pride-and-prejudice#037",
+        "pd:pride-and-prejudice#038",
+        "pd:pride-and-prejudice#039",
+        "pd:pride-and-prejudice#040",
+        "pd:pride-and-prejudice#041"
+      ],
+      "metric_bands": {
+        "sentence_length_mean": {
+          "p10": 13.55107229296012,
+          "p50": 18.13953488372093,
+          "p90": 24.784231741477083,
+          "mean": 18.394403920585727,
+          "n": 75
+        },
+        "sentence_length_std": {
+          "p10": 9.679139119391403,
+          "p50": 13.884574090850249,
+          "p90": 19.012385623074223,
+          "mean": 14.161965891535283,
+          "n": 75
+        },
+        "sentence_length_cv": {
+          "p10": 0.6566911375898923,
+          "p50": 0.7652387244055936,
+          "p90": 0.8959637628636842,
+          "mean": 0.774417983447885,
+          "n": 75
+        },
+        "paragraph_length_mean": {
+          "p10": 32.5863967611336,
+          "p50": 52.473684210526315,
+          "p90": 180.77638888888902,
+          "mean": 84.28326020451603,
+          "n": 75
+        },
+        "paragraph_length_std": {
+          "p10": 33.84482708788403,
+          "p50": 57.19227390628346,
+          "p90": 199.52375079771036,
+          "mean": 92.25763089662306,
+          "n": 75
+        },
+        "distinct_1": {
+          "p10": 0.2767635700309099,
+          "p50": 0.30043060616098044,
+          "p90": 0.34178831454029923,
+          "mean": 0.3062570297525634,
+          "n": 75
+        },
+        "distinct_2": {
+          "p10": 0.8108446428465224,
+          "p50": 0.83026920551543,
+          "p90": 0.8504447564999585,
+          "mean": 0.8309244343364074,
+          "n": 75
+        },
+        "distinct_3": {
+          "p10": 0.9715245457660029,
+          "p50": 0.9774610540271793,
+          "p90": 0.984698338592261,
+          "mean": 0.9778352526913473,
+          "n": 75
+        },
+        "repetition_1": {
+          "p10": 0.6582116854597009,
+          "p50": 0.6995693938390195,
+          "p90": 0.7232364299690901,
+          "mean": 0.6937429702474366,
+          "n": 75
+        },
+        "repetition_2": {
+          "p10": 0.1495552435000415,
+          "p50": 0.16973079448456996,
+          "p90": 0.18915535715347775,
+          "mean": 0.16907556566359258,
+          "n": 75
+        },
+        "repetition_3": {
+          "p10": 0.015301661407739099,
+          "p50": 0.02253894597282069,
+          "p90": 0.028475454233997034,
+          "mean": 0.02216474730865276,
+          "n": 75
+        },
+        "type_token_ratio": {
+          "p10": 0.2767635700309099,
+          "p50": 0.30043060616098044,
+          "p90": 0.34178831454029923,
+          "mean": 0.3062570297525634,
+          "n": 75
+        },
+        "dialogue_ratio": {
+          "p10": 0.15068132388737027,
+          "p50": 0.47456514604529043,
+          "p90": 0.7696684005739882,
+          "mean": 0.4631075967475899,
+          "n": 75
+        },
+        "adverb_density": {
+          "p10": 0.011646533741320936,
+          "p50": 0.01671681711802073,
+          "p90": 0.020733058898036734,
+          "mean": 0.01664612149816831,
+          "n": 75
+        },
+        "emotion_word_density": {
+          "p10": 0.0020593208954229,
+          "p50": 0.004369747899159664,
+          "p90": 0.008406785130345562,
+          "mean": 0.005114253634184779,
+          "n": 75
+        },
+        "sensory_word_density": {
+          "p10": 0.0016478870161961237,
+          "p50": 0.0043343653250774,
+          "p90": 0.015001620001620008,
+          "mean": 0.006215290513925836,
+          "n": 75
+        }
+      },
+      "detector_rate_bands": {
+        "T1.1": {
+          "p10": 0.0,
+          "p50": 0.32808398950131235,
+          "p90": 0.9986021962069866,
+          "mean": 0.4127413448677924,
+          "n": 75
+        },
+        "T1.2": {
+          "p10": 0.0,
+          "p50": 0.0,
+          "p90": 0.0,
+          "mean": 0.008853166667511575,
+          "n": 75
+        },
+        "T1.3": {
+          "p10": 0.0,
+          "p50": 0.0,
+          "p90": 0.6473749110791922,
+          "mean": 0.23774247530044262,
+          "n": 75
+        },
+        "T1.4": {
+          "p10": 0.0,
+          "p50": 0.3247807729782397,
+          "p90": 0.6630497390473649,
+          "mean": 0.28212531223205334,
+          "n": 75
+        },
+        "T1.5": {
+          "p10": 0.0,
+          "p50": 0.0,
+          "p90": 0.0,
+          "mean": 0.02217342852642267,
+          "n": 75
+        },
+        "T1.6": {
+          "p10": 0.0,
+          "p50": 0.0,
+          "p90": 0.3293618421986436,
+          "mean": 0.07355467346271123,
+          "n": 75
+        },
+        "T1.7": {
+          "p10": 4.3394461484913744,
+          "p50": 8.002560819462229,
+          "p90": 12.912026962179297,
+          "mean": 8.18660097882352,
+          "n": 75
+        },
+        "T2.1": {
+          "p10": 0.402079307095228,
+          "p50": 2.350570852921424,
+          "p90": 6.6307616677621315,
+          "mean": 3.132744060352976,
+          "n": 75
+        },
+        "T2.2": {
+          "p10": 0.0,
+          "p50": 0.6404098623118796,
+          "p90": 1.3346760174068448,
+          "mean": 0.6188402750240208,
+          "n": 75
+        },
+        "T2.5": {
+          "p10": 0.0,
+          "p50": 0.0,
+          "p90": 0.6447597709733632,
+          "mean": 0.19594868836440088,
+          "n": 75
+        },
+        "T2.6": {
+          "p10": 0.0,
+          "p50": 0.0,
+          "p90": 0.0,
+          "mean": 0.0,
+          "n": 75
+        },
+        "T2.8": {
+          "p10": 0.0,
+          "p50": 0.0,
+          "p90": 0.3336690043517112,
+          "mean": 0.1178285245508507,
+          "n": 75
+        }
+      },
+      "spacy_available": false
+    }
+  }
+}

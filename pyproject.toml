@@ -6,6 +6,7 @@ requires-python = ">=3.12"
 dependencies = [
     "pydantic>=2.13.4",
     "pywinpty>=3.0.5 ; sys_platform == 'win32'",
+    "vadersentiment>=3.3.2",
 ]
 
 [project.optional-dependencies]
