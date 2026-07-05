@@ -135,7 +135,11 @@ class RunConfig(BaseModel):
 
     # Stop conditions.
     target_words: int = 6000
-    chapter_budget: int = 1  # max chapters to realize (chapter-scale default: one chapter)
+    # Max chapters to realize. None (default) derives from target_words at ~2500
+    # words/chapter plus one slack chapter — the Phase 4 novella stress run stalled
+    # at 1 chapter of a 15K target because this defaulted to 1. Chapter-scale
+    # benchmark runs pin it to 1 explicitly (benchmark.item_to_config).
+    chapter_budget: int | None = None
 
     timeout_s: float = 300.0
 
@@ -146,6 +150,8 @@ class RunConfig(BaseModel):
     def _fill_backends(self) -> "RunConfig":
         for role in ROLES:
             self.backends.setdefault(role, "claude")
+        if self.chapter_budget is None:
+            self.chapter_budget = max(1, -(-self.target_words // 2500) + 1)
         return self
 
     def features(self) -> Features:

@@ -222,6 +222,22 @@ def _base_config(condition: Condition, **kw) -> RunConfig:
 
 
 # --------------------------------------------------------------------------- #
+# Config derivation
+# --------------------------------------------------------------------------- #
+
+
+def test_chapter_budget_derives_from_target_words():
+    from metanovel.supervisor.config import RunConfig
+
+    # Novella target: ceil(15000/2500)=6, +1 slack = 7 (the Phase 4 stall fix).
+    assert RunConfig(target_words=15000).chapter_budget == 7
+    # Small targets still get a usable budget, never 0.
+    assert RunConfig(target_words=1000).chapter_budget == 2
+    # Explicit pin (benchmark path) is respected.
+    assert RunConfig(target_words=15000, chapter_budget=1).chapter_budget == 1
+
+
+# --------------------------------------------------------------------------- #
 # C0 — one-shot produces a manuscript
 # --------------------------------------------------------------------------- #
 
