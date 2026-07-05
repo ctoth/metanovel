@@ -82,6 +82,13 @@ class AtomicFact(ArtifactModel):
     valid_until: StoryTime | None = None
     source: DiscourseSpan | None = None
     confidence: Confidence | None = None
+    # Structured decomposition (v0.1): enables symbolic contradiction detection.
+    # Free-text-only facts have ZERO contradiction recall by construction
+    # (checks/facts.py honesty note); the extraction pass should populate these.
+    # `predicate` is a stable key ("location", "alive", "owner"); `negated` flips it.
+    predicate: str | None = None
+    value: str | None = None
+    negated: bool = False
 
 
 # --------------------------------------------------------------------------- #

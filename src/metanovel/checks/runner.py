@@ -79,6 +79,10 @@ def check_all(
     findings: list[CheckFinding] = []
 
     if cfg.facts and ledger is not None:
+        if fact_triples is None:
+            # Default: use the structured fields carried on the facts themselves
+            # (AtomicFact.predicate/value/negated, schema v0.1).
+            fact_triples = facts_check.triples_from_facts(ledger.facts)
         findings += facts_check.check_fact_contradictions(
             ledger.facts, triples=fact_triples
         )

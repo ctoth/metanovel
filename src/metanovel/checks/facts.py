@@ -69,6 +69,18 @@ def _incompatible(a: FactTriple, b: FactTriple) -> bool:
     return same_value
 
 
+def triples_from_facts(facts: list[AtomicFact]) -> dict[str, FactTriple]:
+    """Build the fact_id -> FactTriple map from facts whose structured fields
+    (AtomicFact.predicate / .value / .negated, schema v0.1) are populated.
+    Facts without both predicate and value are omitted (and thus skipped by
+    value-based contradiction detection — the honest-recall rule stands)."""
+    out: dict[str, FactTriple] = {}
+    for f in facts:
+        if f.predicate is not None and f.value is not None:
+            out[f.fact_id] = FactTriple(predicate=f.predicate, value=f.value, negated=f.negated)
+    return out
+
+
 def check_fact_contradictions(
     facts: list[AtomicFact],
     *,
