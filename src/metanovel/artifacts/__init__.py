@@ -43,12 +43,14 @@ from metanovel.artifacts.control import (
 )
 from metanovel.artifacts.discourse import (
     Anachrony,
+    ClaimEvidencePair,
     DiscourseModeMix,
     DurationMode,
     Frequency,
     NarrativeOrder,
     PlanForNarrating,
     StyleBible,
+    StyleDimension,
     StyleFeatureCard,
     TensionCurve,
     TensionPoint,
@@ -134,6 +136,8 @@ __all__ = [
     "NarrativeOrder",
     "PlanForNarrating",
     "StyleBible",
+    "ClaimEvidencePair",
+    "StyleDimension",
     "StyleFeatureCard",
     "TensionCurve",
     "TensionPoint",

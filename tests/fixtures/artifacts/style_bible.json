@@ -3,6 +3,18 @@
     {"feature": "mean_sentence_length", "target_value": "12-16 words", "contrast_note": "average LLM runs 18-22; keep it terser"},
     {"feature": "adverb_on_dialogue_tag_rate", "target_value": "< 0.05", "contrast_note": "average LLM over-tags dialogue with adverbs"}
   ],
+  "claim_evidence_sheet": [
+    {
+      "dimension": "language_use",
+      "claim": "Danger is rendered through procedural detail, never named as emotion.",
+      "evidence": "\"She counted the seconds between the customs light sweeps. Eleven. Ten the second time.\""
+    },
+    {
+      "dimension": "development",
+      "claim": "Relationships shift through transactional gestures, not declarations.",
+      "evidence": "Mara leaves the manifest face-down where the officer can reach it."
+    }
+  ],
   "voice_cards": [
     {
       "pov": "chr_mara",

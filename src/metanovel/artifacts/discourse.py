@@ -131,6 +131,27 @@ class StyleFeatureCard(ArtifactModel):
     contrast_note: str | None = None
 
 
+class StyleDimension(str, Enum):
+    """Kumar 2025 four-category narrative taxonomy for author style profiling."""
+
+    plot = "plot"
+    creativity = "creativity"
+    development = "development"
+    language_use = "language_use"
+
+
+class ClaimEvidencePair(ArtifactModel):
+    """One entry of a Kumar 2025 Author Writing Sheet: a claim about the target
+    voice backed by concrete evidence (a quoted excerpt or observed pattern),
+    organized by the four-dimension taxonomy (build-plan artifact 10; 06 report:
+    the sheet is built by contrasting the target voice against average-LLM output).
+    """
+
+    dimension: StyleDimension
+    claim: str
+    evidence: str
+
+
 class VoiceCard(ArtifactModel):
     """A per-POV voice specification. `pov` is a character id or "narrator"."""
 
@@ -148,6 +169,7 @@ class StyleBible(ArtifactModel):
     """
 
     feature_cards: list[StyleFeatureCard] = Field(default_factory=list)
+    claim_evidence_sheet: list[ClaimEvidencePair] = Field(default_factory=list)
     voice_cards: list[VoiceCard] = Field(default_factory=list)
     anchor_embedding_ref: str | None = None
     provenance: Provenance | None = None
