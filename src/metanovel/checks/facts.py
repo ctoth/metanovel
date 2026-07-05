@@ -58,10 +58,12 @@ def _predicate_key(triple: FactTriple) -> str:
 
 def _incompatible(a: FactTriple, b: FactTriple) -> bool:
     """Two triples on the same subject+predicate are incompatible when they assert
-    different values, or one negates a value the other affirms."""
+    different values, or one negates a value the other affirms. Value comparison
+    uses normalized equivalence (see _values_equivalent) so lexical variants of
+    the same value do not count as different."""
     if _predicate_key(a) != _predicate_key(b):
         return False
-    same_value = a.value.strip().casefold() == b.value.strip().casefold()
+    same_value = _values_equivalent(a.value, b.value)
     if a.negated == b.negated:
         # Both affirm or both deny: incompatible only if the values differ.
         return not same_value
@@ -81,17 +83,63 @@ def triples_from_facts(facts: list[AtomicFact]) -> dict[str, FactTriple]:
     return out
 
 
+# Predicates whose values are mutually exclusive at any one time — the only ones
+# where "different value = contradiction" is sound. Multi-valued predicates
+# (role, identity, trait, affiliation, goal, ...) accumulate complementary values
+# and must NOT be contradiction-checked this way. Calibrated on the R1 smoke run
+# (2026-07-05): 'role'/'identity' produced all predicate-class false positives.
+EXCLUSIVE_PREDICATES: frozenset[str] = frozenset(
+    {
+        "location",
+        "aboard",
+        "alive",
+        "rank",
+        "owner",
+        "commands",
+        "count",
+        "item_state",
+        "species",
+    }
+)
+
+# Exclusive predicates whose value changes over story time are NORMAL (movement,
+# transfer) rather than contradictions. Conflicts on these are downgraded to
+# warning severity ("verify the transition happens on the page") instead of error.
+# Sticky predicates (rank, alive, owner, species) stay error-level: their changes
+# require an explicit on-page event (promotion, death, sale), and until event-based
+# transition validation exists (Phase 3+), an overlap is presumed a defect.
+# Calibrated on the R1 smoke recheck (2026-07-05): the only surviving control FP
+# was sequential ship movement (course-for vs orbit-over Myrkr).
+FREELY_MUTABLE_PREDICATES: frozenset[str] = frozenset({"location", "aboard", "possesses"})
+
+
+def _values_equivalent(a: str, b: str) -> bool:
+    """Normalized value equivalence: case-folded equality OR containment of the
+    shorter value in the longer one ('Grand Admiral' vs 'the rank of Grand
+    Admiral...'). Calibrated on the R1 smoke run, where sentence-length values
+    produced lexical-mismatch false positives. Containment requires the shorter
+    value to be a meaningful token (>2 chars) to avoid trivial matches."""
+    na, nb = a.strip().casefold(), b.strip().casefold()
+    if na == nb:
+        return True
+    shorter, longer = (na, nb) if len(na) <= len(nb) else (nb, na)
+    return len(shorter) > 2 and shorter in longer
+
+
 def check_fact_contradictions(
     facts: list[AtomicFact],
     *,
     triples: Mapping[str, FactTriple] | None = None,
+    exclusive_predicates: frozenset[str] = EXCLUSIVE_PREDICATES,
 ) -> list[CheckFinding]:
     """Flag pairs of same-subject facts with incompatible triples and overlapping
     validity intervals.
 
     `triples` maps `fact_id -> FactTriple`; facts absent from it are skipped for
     value-based comparison (see module docstring — free-text incompatibility is not
-    inferred). Returns one finding per contradicting pair, ordered by the pair's fact ids.
+    inferred). Only predicates in `exclusive_predicates` are checked — multi-valued
+    predicates accumulate complementary facts and are not contradictions. Returns
+    one finding per contradicting pair, ordered by the pair's fact ids.
     """
     triples = triples or {}
     findings: list[CheckFinding] = []
@@ -103,21 +151,30 @@ def check_fact_contradictions(
             ta, tb = triples.get(fa.fact_id), triples.get(fb.fact_id)
             if ta is None or tb is None:
                 continue
+            if _predicate_key(ta) not in exclusive_predicates:
+                continue
             if not _incompatible(ta, tb):
                 continue
             if not intervals_overlap(
                 fa.valid_from, fa.valid_until, fb.valid_from, fb.valid_until
             ):
                 continue
+            mutable = _predicate_key(ta) in FREELY_MUTABLE_PREDICATES
             findings.append(
                 CheckFinding(
                     check_id=CHECK_ID,
-                    severity=Severity.error,
+                    severity=Severity.warning if mutable else Severity.error,
                     subjects=[fa.fact_id, fb.fact_id],
                     note=(
                         f"Facts about {fa.subject.id} contradict over predicate "
                         f"'{ta.predicate}' with overlapping validity intervals: "
                         f"'{fa.statement}' vs '{fb.statement}'."
+                        + (
+                            " (freely-mutable predicate: may be legitimate movement/"
+                            "transfer — verify the transition happens on the page)"
+                            if mutable
+                            else ""
+                        )
                     ),
                     story_time=fa.valid_from or fb.valid_from,
                 )

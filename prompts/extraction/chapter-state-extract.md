@@ -44,8 +44,12 @@ Extraction rules:
      "possesses" (what the subject holds), "aboard" (which vessel), "role", "identity",
      "relationship". Extend the vocabulary only when none fit, and then keep reusing your
      new key consistently.
-   - `value`: the other side of the relation as a short string (an entity name/id when it
-     is an entity; a plain string otherwise).
+   - `value`: the other side of the relation as a SHORT CANONICAL string — an entity
+     name/id when it is an entity, otherwise the minimal noun phrase ("Grand Admiral",
+     "Myrkr", "true"). NEVER a sentence or clause: "Grand Admiral", not "the rank of
+     Grand Admiral granted by the Emperor". Two facts that agree about the same
+     attribute must yield the SAME value string — the contradiction checker compares
+     values, and a paraphrase reads as a false contradiction.
    - `negated`: true when the text DENIES the relation ("Pellaeon is no longer aboard" ->
      predicate "aboard", value the ship, negated true). Default false.
    Set all three to null / omit them (leave `negated` false) when the fact does not cleanly

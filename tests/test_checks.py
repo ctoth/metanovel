@@ -99,8 +99,54 @@ def test_facts_contradiction_fires_on_overlapping_incompatible_values():
     findings = check_fact_contradictions(facts, triples=triples)
     assert len(findings) == 1
     assert findings[0].check_id == "facts.interval_overlap_contradiction"
-    assert findings[0].severity is Severity.error
+    # location is freely mutable (movement is normal): warning, not error
+    assert findings[0].severity is Severity.warning
     assert set(findings[0].subjects) == {"fact_a", "fact_b"}
+
+
+def test_facts_contradiction_sticky_predicate_is_error():
+    pell = _obj("chr_pellaeon")
+    facts = [
+        _fact("fact_a", pell, StoryTime(chapter_index=1), StoryTime(chapter_index=3)),
+        _fact("fact_b", pell, StoryTime(chapter_index=2), StoryTime(chapter_index=4)),
+    ]
+    triples = {
+        "fact_a": FactTriple(predicate="rank", value="Captain"),
+        "fact_b": FactTriple(predicate="rank", value="Admiral"),
+    }
+    findings = check_fact_contradictions(facts, triples=triples)
+    assert len(findings) == 1
+    # rank is sticky (changes need an on-page event): error severity
+    assert findings[0].severity is Severity.error
+
+
+def test_facts_contradiction_lexical_variants_not_flagged():
+    thrawn = _obj("chr_thrawn")
+    facts = [
+        _fact("fact_a", thrawn, StoryTime(chapter_index=1), StoryTime(chapter_index=3)),
+        _fact("fact_b", thrawn, StoryTime(chapter_index=2), StoryTime(chapter_index=4)),
+    ]
+    triples = {
+        "fact_a": FactTriple(predicate="rank", value="Grand Admiral"),
+        "fact_b": FactTriple(
+            predicate="rank", value="the rank of Grand Admiral and its white uniform"
+        ),
+    }
+    assert check_fact_contradictions(facts, triples=triples) == []
+
+
+def test_facts_contradiction_non_exclusive_predicate_skipped():
+    thrawn = _obj("chr_thrawn")
+    facts = [
+        _fact("fact_a", thrawn, StoryTime(chapter_index=1), StoryTime(chapter_index=3)),
+        _fact("fact_b", thrawn, StoryTime(chapter_index=2), StoryTime(chapter_index=4)),
+    ]
+    triples = {
+        "fact_a": FactTriple(predicate="role", value="fleet commander"),
+        "fact_b": FactTriple(predicate="role", value="Warlord"),
+    }
+    # 'role' is multi-valued: complementary facts, not a contradiction
+    assert check_fact_contradictions(facts, triples=triples) == []
 
 
 def test_facts_contradiction_clean_when_intervals_disjoint():
