@@ -39,7 +39,7 @@ from metanovel.drafting import DraftingConfig, DraftingPersistence, draft_chapte
 from metanovel.drafting.chapter_loop import ChapterResult
 from metanovel.evals.echo import EchoIndex, domain_terms_from_run
 from metanovel.evals.findings import Severity as LayerASeverity
-from metanovel.extraction import apply, extract_chapter
+from metanovel.extraction import apply, endgame_release, extract_chapter, triage_promises
 from metanovel.pipeline import (
     interpret_brief,
     plan_frontier,
@@ -553,6 +553,25 @@ def _run_structured(
                     promises = promises.model_copy(
                         update={"promises": [*promises.promises, *renumbered]}
                     )
+
+        # Triage the promise pool now the chapter is on the page: the codify gate promotes
+        # triggered / retires paid, then the deterministic endgame backstop force-triggers
+        # any still-open promise once the run enters its final quarter (Yun 2026 CFPG — 05
+        # §5). Without this pass every promise stays 'open' forever and none can ever pay off.
+        if features.use_promises and promises is not None:
+            remaining = config.chapter_budget - (len(chapters) + 1)
+            promises = triage_promises(
+                roles.get(ROLE_EXTRACTOR),
+                promises,
+                chapter_summary=chapter_summary,
+                chapter_text_tail=" ".join(result.text.split()[-500:]),
+                story_time=StoryTime(chapter_index=chapter.index),
+                remaining_chapters=remaining,
+                timeout_s=config.timeout_s,
+            )
+            promises = endgame_release(
+                promises, remaining_chapters=remaining, total_chapters=config.chapter_budget
+            )
 
         # Persist the full trail for this chapter.
         persistence.persist_chapter(result, ledger=ledger if features.use_state else None)

@@ -143,6 +143,23 @@ def _extraction_json() -> str:
     )
 
 
+def _triage_json() -> str:
+    # Scripted verdict: promote the extracted crate promise (prm_0001, the pool's first and
+    # only id) to 'triggered' so a full run exercises the codify gate end to end.
+    return json.dumps(
+        {
+            "verdicts": [
+                {
+                    "promise_id": "prm_0001",
+                    "new_status": "triggered",
+                    "evidence": "The officer moves to force the inspection.",
+                    "payoff_chapter": None,
+                }
+            ]
+        }
+    )
+
+
 def _booook_json(fail: bool) -> str:
     if not fail:
         return json.dumps({"annotations": []})  # no flagged sentences -> efp = 1.0
@@ -199,6 +216,8 @@ class RoutingFake(Adapter):
             if self.raise_on_extraction_call and self._extraction_calls == self.raise_on_extraction_call:
                 raise RuntimeError("simulated interrupt during extraction")
             return _extraction_json()
+        if name == "PromiseTriageResponse":
+            return _triage_json()
         if name == "_WindowResponse":
             return _booook_json(self.booook_fail)
         if name == "_TigerResponse":
@@ -331,6 +350,9 @@ def test_full_two_chapter_run_persists_everything(tmp_path):
     assert pool["promises"][0]["latent_proposition"].startswith("The crate's true contents")
     # Dedupe: the same candidate extracted in both chapters lands exactly once.
     assert len(pool["promises"]) == 1
+    # Triage flow-through: the scripted 'triggered' verdict advanced the promise off 'open'
+    # (previously statuses never transitioned — the DO-NOT-PAY-EARLY-forever bug).
+    assert pool["promises"][0]["status"] == "triggered"
     # Manuscript assembles both chapters.
     manuscript = result.manuscript_path.read_text(encoding="utf-8")
     assert manuscript.count(CLEAN) == 2
