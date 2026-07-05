@@ -1,0 +1,7 @@
+{
+  "critique_id": "crit_flat_affect",
+  "location": {"chapter": 2, "scene": 1, "paragraph": 7},
+  "defect": "Mara's fear is named ('she was terrified') rather than shown through sensory detail.",
+  "evidence": "Paragraph states the emotion directly with no physical grounding; violates the show-through-sensory-detail directive.",
+  "severity": "major"
+}

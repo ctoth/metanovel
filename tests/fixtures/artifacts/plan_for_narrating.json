@@ -1,0 +1,11 @@
+{
+  "scene_id": "scn_mara_flashback",
+  "order": "analepsis",
+  "anachrony": {"reach": "two years before the main action", "span": "a single night"},
+  "duration": "scene",
+  "frequency": "singulative",
+  "focalizer": {"id": "chr_mara", "kind": "character", "name": "Mara"},
+  "psychic_distance": 2,
+  "mode_mix": {"narration": 0.4, "description": 0.2, "exposition": 0.1, "argument": 0.0, "interiority": 0.3},
+  "reveal_policy": "Reveal the origin of Mara's debt to Vell without naming the coin cache."
+}

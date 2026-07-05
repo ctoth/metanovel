@@ -1,0 +1,76 @@
+{
+  "events": [
+    {
+      "id": "evt_debt",
+      "summary": "Vell calls in Mara's debt, forcing the job.",
+      "kernel_satellite": "kernel",
+      "story_time": {"chapter_index": 1, "scene_index": 1, "in_world_timestamp": "Day 1 morning"},
+      "agents": [
+        {"id": "chr_mara", "kind": "character", "name": "Mara"},
+        {"id": "chr_vell", "kind": "character", "name": "Vell"}
+      ],
+      "location": {"id": "loc_docks", "kind": "location", "name": "The docks"}
+    },
+    {
+      "id": "evt_hide_coins",
+      "summary": "Mara hides the coin cache in a false hull compartment.",
+      "kernel_satellite": "kernel",
+      "story_time": {"chapter_index": 1, "scene_index": 2, "in_world_timestamp": "Day 1 night"},
+      "agents": [{"id": "chr_mara", "kind": "character", "name": "Mara"}],
+      "location": {"id": "loc_docks", "kind": "location", "name": "The docks"}
+    },
+    {
+      "id": "evt_inspection",
+      "summary": "Okonkwo inspects Mara's cargo and nearly finds the compartment.",
+      "kernel_satellite": "kernel",
+      "story_time": {"chapter_index": 2, "scene_index": 1, "in_world_timestamp": "Day 2"},
+      "agents": [
+        {"id": "chr_mara", "kind": "character"},
+        {"id": "chr_okonkwo", "kind": "character"}
+      ],
+      "location": {"id": "loc_customs", "kind": "location", "name": "Customs house"}
+    },
+    {
+      "id": "evt_payoff",
+      "summary": "The coin cache is revealed when the compartment springs open.",
+      "kernel_satellite": "kernel",
+      "story_time": {"chapter_index": 2, "scene_index": 2},
+      "agents": [
+        {"id": "chr_mara", "kind": "character"},
+        {"id": "chr_okonkwo", "kind": "character"}
+      ]
+    }
+  ],
+  "edges": [
+    {"source": "evt_debt", "target": "evt_hide_coins", "kind": "motivates", "counterfactual_necessity": true},
+    {"source": "evt_hide_coins", "target": "evt_inspection", "kind": "enables", "counterfactual_necessity": false},
+    {"source": "evt_inspection", "target": "evt_payoff", "kind": "reveals", "counterfactual_necessity": true}
+  ],
+  "plot_units": [
+    {"label_id": "pu_competition", "unit_type": "competition", "event_ids": ["evt_inspection", "evt_payoff"]}
+  ],
+  "intentionality_frames": [
+    {
+      "frame_id": "int_deliver",
+      "character": {"id": "chr_mara", "kind": "character", "name": "Mara"},
+      "goal": "Deliver the coin cache to clear her debt",
+      "motivating_event_id": "evt_debt",
+      "actions": ["evt_hide_coins"],
+      "status": "active"
+    },
+    {
+      "frame_id": "int_catch",
+      "character": {"id": "chr_okonkwo", "kind": "character", "name": "Okonkwo"},
+      "goal": "Catch a smuggler to avenge his brother",
+      "motivating_event_id": null,
+      "actions": ["evt_inspection"],
+      "status": "failed"
+    }
+  ],
+  "provenance": {
+    "step": "causal_planner",
+    "model": "claude-fable-5",
+    "timestamp": "2026-07-04T12:05:00Z",
+    "note": "hand-authored fixture"
+  }
+}

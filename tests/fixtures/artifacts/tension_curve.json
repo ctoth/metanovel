@@ -1,0 +1,15 @@
+{
+  "shape_preset": "man_in_a_hole",
+  "target_points": [
+    {"position": 0.0, "tension": 0.2, "label": "debt called in"},
+    {"position": 0.5, "tension": 0.85, "label": "inspection"},
+    {"position": 1.0, "tension": 0.4, "label": "aftermath"}
+  ],
+  "measured_points": [
+    {"position": 0.0, "tension": 0.25, "label": null}
+  ],
+  "provenance": {
+    "step": "tension_planner",
+    "timestamp": "2026-07-04T12:25:00Z"
+  }
+}

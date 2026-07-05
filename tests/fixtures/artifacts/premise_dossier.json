@@ -1,0 +1,44 @@
+{
+  "premise": "A smuggler must move a cache of contraband coins past a customs officer who has a personal reason to catch her.",
+  "genre": "crime thriller",
+  "target_length_words": 60000,
+  "themes": ["loyalty", "the cost of debt"],
+  "thematic_questions": ["What is a person willing to owe?"],
+  "setting_constraints": ["A single port city over three days"],
+  "domain_rules": [
+    {
+      "rule_id": "dr_customs_seal",
+      "statement": "A customs seal, once broken, cannot be reapplied without an officer's stamp.",
+      "domain": "logistics"
+    }
+  ],
+  "cast_sketches": [
+    {
+      "entity": {"id": "chr_mara", "kind": "character", "name": "Mara"},
+      "sketch": "Veteran smuggler, calm under pressure, owes a dangerous debt to Vell.",
+      "role": "protagonist"
+    },
+    {
+      "entity": {"id": "chr_okonkwo", "kind": "character", "name": "Okonkwo"},
+      "sketch": "Customs officer whose brother was ruined by smugglers.",
+      "role": "antagonist"
+    },
+    {
+      "entity": {"id": "chr_vell", "kind": "character", "name": "Vell"},
+      "sketch": "Fence and creditor; charming, patient, ruthless.",
+      "role": "creditor"
+    }
+  ],
+  "ending_pressures": ["Mara's debt to Vell must come due"],
+  "quality_profile": {
+    "quality_target": "sublime",
+    "forbidden_failure_modes": ["deus ex machina", "flat affect"],
+    "notes": "Physics and port logistics must stay checkable."
+  },
+  "provenance": {
+    "step": "interpreter",
+    "model": "claude-fable-5",
+    "timestamp": "2026-07-04T12:00:00Z",
+    "note": "hand-authored fixture"
+  }
+}

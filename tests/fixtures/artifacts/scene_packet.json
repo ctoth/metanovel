@@ -1,0 +1,17 @@
+{
+  "scene_id": "scn_inspection",
+  "objective": "Okonkwo inspects Mara's cargo; Mara must survive the inspection without revealing the compartment.",
+  "participants": [
+    {"id": "chr_mara", "kind": "character", "name": "Mara"},
+    {"id": "chr_okonkwo", "kind": "character", "name": "Okonkwo"}
+  ],
+  "setting": {"id": "loc_customs", "kind": "location", "name": "Customs house"},
+  "causal_obligations": ["evt_inspection"],
+  "state_citations": ["fact_coins_hidden"],
+  "active_promise_ids": ["prm_coin"],
+  "constraints": ["Okonkwo may not find the cache in this scene", "Focalize through Mara"],
+  "provenance": {
+    "step": "director",
+    "timestamp": "2026-07-04T12:35:00Z"
+  }
+}

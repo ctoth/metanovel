@@ -1,0 +1,72 @@
+{
+  "entities": [
+    {
+      "entity": {"id": "chr_mara", "kind": "character", "name": "Mara"},
+      "attributes": {"occupation": "smuggler", "disposition": "calm"},
+      "item_state": null,
+      "first_seen": {"chapter_index": 1, "scene_index": 1},
+      "last_updated": {"chapter_index": 2}
+    },
+    {
+      "entity": {"id": "obj_coincache", "kind": "object", "name": "Coin cache"},
+      "attributes": {"location": "false hull compartment"},
+      "item_state": "active",
+      "first_seen": {"chapter_index": 1, "scene_index": 2},
+      "last_updated": {"chapter_index": 2, "scene_index": 2}
+    }
+  ],
+  "facts": [
+    {
+      "fact_id": "fact_coins_hidden",
+      "statement": "The coin cache is concealed in the false hull compartment.",
+      "subject": {"id": "obj_coincache", "kind": "object", "name": "Coin cache"},
+      "pre_or_post": "post",
+      "valid_from": {"chapter_index": 1, "scene_index": 2},
+      "valid_until": {"chapter_index": 2, "scene_index": 2},
+      "source": {"chapter": 1, "scene": 2, "paragraph": 14},
+      "confidence": {"value": 0.95, "basis": "explicit narration"}
+    }
+  ],
+  "character_knowledge": [
+    {
+      "character": {"id": "chr_okonkwo", "kind": "character", "name": "Okonkwo"},
+      "known_fact_ids": [],
+      "private_beliefs": [
+        {"proposition": "Mara is hiding something aboard.", "truth_status": "true"}
+      ],
+      "as_of": {"chapter_index": 2, "scene_index": 1}
+    }
+  ],
+  "character_affect": [
+    {
+      "character": {"id": "chr_mara", "kind": "character", "name": "Mara"},
+      "valence": -0.3,
+      "active_goals": ["Clear the debt to Vell"],
+      "fears": ["Discovery at customs"],
+      "as_of": {"chapter_index": 2, "scene_index": 1}
+    }
+  ],
+  "salience": [
+    {"event_id": "evt_inspection", "time": 0.9, "space": 0.8, "protagonist": 1.0, "causality": 0.9, "intentionality": 0.7}
+  ],
+  "threats": [
+    {
+      "threat_id": "thr_inspection",
+      "endangered_goal": "Deliver the coin cache to clear the debt",
+      "endangering_factor": "Okonkwo's inspection",
+      "characters": [
+        {"id": "chr_mara", "kind": "character"},
+        {"id": "chr_okonkwo", "kind": "character"}
+      ],
+      "stakes": "Prison and an unpaid debt to Vell",
+      "status": "open"
+    }
+  ],
+  "narrative_perspective": "third_person_limited",
+  "provenance": {
+    "step": "extractor",
+    "model": "claude-fable-5",
+    "timestamp": "2026-07-04T12:15:00Z",
+    "note": "hand-authored fixture"
+  }
+}

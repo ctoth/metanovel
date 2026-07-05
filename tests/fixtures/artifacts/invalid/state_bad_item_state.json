@@ -1,0 +1,16 @@
+{
+  "entities": [
+    {
+      "entity": {"id": "obj_coincache", "kind": "object", "name": "Coin cache"},
+      "attributes": {},
+      "item_state": "gone"
+    }
+  ],
+  "facts": [],
+  "character_knowledge": [],
+  "character_affect": [],
+  "salience": [],
+  "threats": [],
+  "narrative_perspective": null,
+  "provenance": null
+}

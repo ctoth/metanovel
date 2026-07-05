@@ -1,0 +1,25 @@
+{
+  "act_id": "act_1",
+  "chapters": [
+    {
+      "chapter_id": "ch_1",
+      "index": 1,
+      "objective": "Establish Mara's debt and the hidden coin cache.",
+      "obligations": ["Plant the coin cache in the false compartment"],
+      "entering_tensions": ["Mara's debt to Vell"],
+      "word_budget": 6000
+    },
+    {
+      "chapter_id": "ch_2",
+      "index": 2,
+      "objective": "Bring Mara through customs under Okonkwo's inspection.",
+      "obligations": ["Pay off the hidden-compartment setup"],
+      "entering_tensions": ["The cache could be found"],
+      "word_budget": 6500
+    }
+  ],
+  "provenance": {
+    "step": "frontier_planner",
+    "timestamp": "2026-07-04T12:10:00Z"
+  }
+}

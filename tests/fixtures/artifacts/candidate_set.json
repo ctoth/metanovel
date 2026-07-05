@@ -1,0 +1,11 @@
+{
+  "candidates": [
+    {"candidate_id": "cand_0", "ref": "artifacts/ch2/scn_inspection/cand_0.md", "rerank_score": 0.62},
+    {"candidate_id": "cand_1", "ref": "artifacts/ch2/scn_inspection/cand_1.md", "rerank_score": 0.81}
+  ],
+  "chosen_id": "cand_1",
+  "provenance": {
+    "step": "reranker",
+    "timestamp": "2026-07-04T12:40:00Z"
+  }
+}

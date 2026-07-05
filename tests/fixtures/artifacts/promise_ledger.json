@@ -1,0 +1,18 @@
+{
+  "promises": [
+    {
+      "promise_id": "prm_coin",
+      "setup_span": {"chapter": 1, "scene": 2, "paragraph": 14},
+      "latent_proposition": "The false hull compartment holds something that will surface at the worst moment.",
+      "trigger_condition": "Okonkwo inspects the hull at close range",
+      "payoff": {"chapter": 2, "scene": 2, "paragraph": 3},
+      "payoff_event_id": "evt_payoff",
+      "status": "paid",
+      "classification": "planted"
+    }
+  ],
+  "provenance": {
+    "step": "promise_tracker",
+    "timestamp": "2026-07-04T12:20:00Z"
+  }
+}

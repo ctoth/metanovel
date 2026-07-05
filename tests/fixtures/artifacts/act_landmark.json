@@ -1,0 +1,23 @@
+{
+  "act_id": "act_1",
+  "index": 1,
+  "dramatic_function": "exposition and inciting incident",
+  "word_budget": 20000,
+  "turning_point_obligations": ["Mara accepts the smuggling job from Vell"],
+  "entering_tensions": ["Mara's unpaid debt to Vell"],
+  "closure_conditions": ["The coin cache is aboard and Okonkwo is assigned to the docks"],
+  "trajectory_constraints": [
+    {
+      "constraint_id": "tc_debt",
+      "kind": "at_end",
+      "proposition": "Mara's debt to Vell is resolved one way or another",
+      "reference": null
+    },
+    {
+      "constraint_id": "tc_meet",
+      "kind": "sometime_before",
+      "proposition": "Mara meets Okonkwo",
+      "reference": "Okonkwo inspects Mara's cargo"
+    }
+  ]
+}

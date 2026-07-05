@@ -1,0 +1,8 @@
+{
+  "scene_id": "scn_mara_flashback",
+  "order": "analepsis",
+  "duration": "scene",
+  "frequency": "singulative",
+  "psychic_distance": 9,
+  "reveal_policy": "Reveal the origin of Mara's debt."
+}

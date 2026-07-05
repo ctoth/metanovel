@@ -1,0 +1,14 @@
+{
+  "events": [
+    {
+      "id": "evt_debt",
+      "summary": "Vell calls in Mara's debt, forcing the job.",
+      "kernel_satellite": "important",
+      "agents": []
+    }
+  ],
+  "edges": [],
+  "plot_units": [],
+  "intentionality_frames": [],
+  "provenance": null
+}

@@ -1,0 +1,25 @@
+{
+  "feature_cards": [
+    {"feature": "mean_sentence_length", "target_value": "12-16 words", "contrast_note": "average LLM runs 18-22; keep it terser"},
+    {"feature": "adverb_on_dialogue_tag_rate", "target_value": "< 0.05", "contrast_note": "average LLM over-tags dialogue with adverbs"}
+  ],
+  "voice_cards": [
+    {
+      "pov": "chr_mara",
+      "description": "Wry, clipped, nautical idiom; understates danger.",
+      "features": [
+        {"feature": "figurative_density", "target_value": "low", "contrast_note": "no purple metaphor"}
+      ]
+    },
+    {
+      "pov": "narrator",
+      "description": "Close third, dry, withholds judgment.",
+      "features": []
+    }
+  ],
+  "anchor_embedding_ref": "luar://voice/mara/v0",
+  "provenance": {
+    "step": "style_analyst",
+    "timestamp": "2026-07-04T12:30:00Z"
+  }
+}

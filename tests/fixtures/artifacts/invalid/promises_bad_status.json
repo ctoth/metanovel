@@ -1,0 +1,13 @@
+{
+  "promises": [
+    {
+      "promise_id": "prm_coin",
+      "setup_span": {"chapter": 1, "scene": 2, "paragraph": 14},
+      "latent_proposition": "The false hull compartment holds something that will surface.",
+      "trigger_condition": "Okonkwo inspects the hull at close range",
+      "status": "resolved",
+      "classification": "planted"
+    }
+  ],
+  "provenance": null
+}

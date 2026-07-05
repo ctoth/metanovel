@@ -1,0 +1,20 @@
+{
+  "layers": [
+    {"kind": "fictional_actual", "precedence": 100, "facts": ["Customs seals require an officer's stamp to reapply."]},
+    {"kind": "genre_default", "precedence": 50, "facts": ["Smugglers use false compartments."]},
+    {"kind": "actual_default", "precedence": 10, "facts": ["Coins are heavy and clink."]}
+  ],
+  "contradiction_flags": [
+    {
+      "flag_id": "cf_seal",
+      "description": "Narrator implies a reapplied seal in ch2 that the officer never stamped.",
+      "kind": "accidental",
+      "involved_layers": ["fictional_actual"],
+      "span": {"chapter": 2, "scene": 1, "paragraph": 9}
+    }
+  ],
+  "provenance": {
+    "step": "canon_checker",
+    "timestamp": "2026-07-04T12:45:00Z"
+  }
+}
