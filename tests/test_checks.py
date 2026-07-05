@@ -135,6 +135,54 @@ def test_facts_contradiction_lexical_variants_not_flagged():
     assert check_fact_contradictions(facts, triples=triples) == []
 
 
+def test_facts_supersession_movement_churn_not_flagged():
+    """R1 full-run lesson: sequential travel must not accumulate overlap pairs."""
+    luke = _obj("chr_luke")
+    facts = [
+        _fact("fact_a", luke, StoryTime(chapter_index=1), None),
+        _fact("fact_b", luke, StoryTime(chapter_index=5), None),
+        _fact("fact_c", luke, StoryTime(chapter_index=9), None),
+    ]
+    triples = {
+        "fact_a": FactTriple(predicate="location", value="Coruscant"),
+        "fact_b": FactTriple(predicate="location", value="Dagobah"),
+        "fact_c": FactTriple(predicate="location", value="Nkllon"),
+    }
+    assert check_fact_contradictions(facts, triples=triples) == []
+
+
+def test_facts_supersession_same_chapter_simultaneity_still_flagged():
+    """Two different locations asserted for the same story time = real conflict."""
+    luke = _obj("chr_luke")
+    facts = [
+        _fact("fact_a", luke, StoryTime(chapter_index=5), None),
+        _fact("fact_b", luke, StoryTime(chapter_index=5), None),
+    ]
+    triples = {
+        "fact_a": FactTriple(predicate="location", value="Dagobah"),
+        "fact_b": FactTriple(predicate="location", value="Coruscant"),
+    }
+    findings = check_fact_contradictions(facts, triples=triples)
+    assert len(findings) == 1
+    assert findings[0].severity is Severity.warning
+
+
+def test_facts_supersession_does_not_touch_sticky_predicates():
+    """Rank changes across chapters must still collide (no supersession)."""
+    pell = _obj("chr_pellaeon")
+    facts = [
+        _fact("fact_a", pell, StoryTime(chapter_index=1), None),
+        _fact("fact_b", pell, StoryTime(chapter_index=13), None),
+    ]
+    triples = {
+        "fact_a": FactTriple(predicate="rank", value="Captain"),
+        "fact_b": FactTriple(predicate="rank", value="Admiral"),
+    }
+    findings = check_fact_contradictions(facts, triples=triples)
+    assert len(findings) == 1
+    assert findings[0].severity is Severity.error
+
+
 def test_facts_contradiction_non_exclusive_predicate_skipped():
     thrawn = _obj("chr_thrawn")
     facts = [

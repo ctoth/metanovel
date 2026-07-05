@@ -126,6 +126,56 @@ def _values_equivalent(a: str, b: str) -> bool:
     return len(shorter) > 2 and shorter in longer
 
 
+def _with_superseded_intervals(
+    facts: list[AtomicFact],
+    triples: Mapping[str, FactTriple],
+) -> list[AtomicFact]:
+    """Interval supersession for freely-mutable predicates (R1 full-run lesson,
+    2026-07-05: v0 open intervals made every legitimate movement pair overlap —
+    35 of 36 distinct findings on 60K words were travel churn drowning the
+    planted aboard/location errors).
+
+    For each (subject, freely-mutable predicate) group, sort facts by valid_from
+    (None first) and close each open-ended interval (valid_until is None) at the
+    NEXT fact's valid_from — a new location supersedes the old one. Overlap then
+    survives only when two facts assert different values for the SAME story time
+    (valid_from equal or genuinely nested intervals), which is a real simultaneity
+    conflict. Sticky predicates are left untouched: their whole point is that an
+    unclosed interval SHOULD collide with a later change absent an on-page event.
+    Returns shallow copies; the caller's ledger is never mutated.
+    """
+    by_group: dict[tuple[str, str], list[int]] = {}
+    for idx, f in enumerate(facts):
+        t = triples.get(f.fact_id)
+        if t is None:
+            continue
+        key = _predicate_key(t)
+        if key not in FREELY_MUTABLE_PREDICATES:
+            continue
+        by_group.setdefault((f.subject.id, key), []).append(idx)
+
+    out = list(facts)
+
+    def _from_key(i: int) -> int:
+        vf = facts[i].valid_from
+        return vf.chapter_index if vf is not None else -1
+
+    for indices in by_group.values():
+        ordered = sorted(indices, key=_from_key)
+        for pos, idx in enumerate(ordered[:-1]):
+            fact = out[idx]
+            if fact.valid_until is not None:
+                continue
+            nxt = facts[ordered[pos + 1]]
+            if nxt.valid_from is None:
+                continue
+            # Same-chapter facts are a genuine simultaneity candidate: don't close.
+            if _from_key(idx) == _from_key(ordered[pos + 1]):
+                continue
+            out[idx] = fact.model_copy(update={"valid_until": nxt.valid_from})
+    return out
+
+
 def check_fact_contradictions(
     facts: list[AtomicFact],
     *,
@@ -142,6 +192,7 @@ def check_fact_contradictions(
     one finding per contradicting pair, ordered by the pair's fact ids.
     """
     triples = triples or {}
+    facts = _with_superseded_intervals(facts, triples)
     findings: list[CheckFinding] = []
     for i in range(len(facts)):
         for j in range(i + 1, len(facts)):
