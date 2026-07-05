@@ -495,6 +495,32 @@ def _run_structured(
             ledger = apply(ledger, extraction)
             if extraction.chapter_summary.strip():
                 chapter_summary = extraction.chapter_summary.strip()
+            if features.use_promises and promises is not None:
+                # Merge extracted promise candidates into the pool. Found by the
+                # Phase 4 novella stress run: the ledger stayed seeded-empty for
+                # five chapters because candidates were dropped here — the
+                # "state is decorative" failure (N0 spec) on the promise channel.
+                # Ids are reassigned to continue the pool's own sequence
+                # (extraction numbers candidates against the world ledger, not
+                # the promise pool, so raw ids can collide across chapters).
+                existing = {
+                    p.latent_proposition.strip().casefold()
+                    for p in promises.promises
+                }
+                fresh = [
+                    c
+                    for c in extraction.promise_candidates
+                    if c.latent_proposition.strip().casefold() not in existing
+                ]
+                if fresh:
+                    next_n = len(promises.promises) + 1
+                    renumbered = [
+                        c.model_copy(update={"promise_id": f"prm_{next_n + i:04d}"})
+                        for i, c in enumerate(fresh)
+                    ]
+                    promises = promises.model_copy(
+                        update={"promises": [*promises.promises, *renumbered]}
+                    )
 
         # Persist the full trail for this chapter.
         persistence.persist_chapter(result, ledger=ledger if features.use_state else None)

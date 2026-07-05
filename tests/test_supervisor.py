@@ -126,7 +126,21 @@ def _scene_response_json(scene_id: str) -> str:
 
 
 def _extraction_json() -> str:
-    return json.dumps({"chapter_summary": "Mara reviews the manifest and the numbers do not add up."})
+    return json.dumps(
+        {
+            "chapter_summary": "Mara reviews the manifest and the numbers do not add up.",
+            "promise_candidates": [
+                {
+                    "promise_id": "prm_0001",
+                    "setup_span": {"chapter": 1},
+                    "latent_proposition": "The crate's true contents will be revealed.",
+                    "trigger_condition": "The officer forces an inspection.",
+                    "status": "open",
+                    "classification": "planted",
+                }
+            ],
+        }
+    )
 
 
 def _booook_json(fail: bool) -> str:
@@ -308,6 +322,13 @@ def test_full_two_chapter_run_persists_everything(tmp_path):
         assert (rd / "artifacts" / f"{cid}.ledger.json").exists()
         assert (rd / "artifacts" / f"{cid}.promises.json").exists()
         assert (rd / "metrics" / f"{cid}.verdict.json").exists()
+    # Promise candidates from extraction MUST reach the pool (novella stress-run
+    # regression: the pool stayed seeded-empty while facts flowed).
+    pool = json.loads((rd / "artifacts" / "ch_2.promises.json").read_text(encoding="utf-8"))
+    assert pool["promises"], "extracted promise candidates were dropped by the loop"
+    assert pool["promises"][0]["latent_proposition"].startswith("The crate's true contents")
+    # Dedupe: the same candidate extracted in both chapters lands exactly once.
+    assert len(pool["promises"]) == 1
     # Manuscript assembles both chapters.
     manuscript = result.manuscript_path.read_text(encoding="utf-8")
     assert manuscript.count(CLEAN) == 2
