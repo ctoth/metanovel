@@ -1,0 +1,113 @@
+"""FACTTRACK contradiction detection over `state.AtomicFact`.
+
+A contradiction is two facts about the *same subject* whose statements are incompatible
+AND whose validity intervals overlap (build-plan A4; FACTTRACK interval-overlap recall
+62.8% vs ~5% for naive LLM checking). Interval overlap is done in `intervals.py`;
+incompatibility is the hard part, and v0 is deliberately narrow.
+
+WHAT v0 CAN CATCH
+  - Value/negation incompatibility *when the caller supplies structured triples*. The
+    extraction pass is expected to emit, per fact, a `(predicate, value, negated)` triple
+    (`FactTriple`). Two facts about the same subject contradict when their triples share a
+    predicate key and either carry different values, or one negates a shared value — and
+    their intervals overlap. This is the reliable path and the one to rely on.
+
+WHAT v0 CANNOT CATCH
+  - Incompatibility inferred from the free-text `AtomicFact.statement` alone. `AtomicFact`
+    carries only a natural-language statement (no predicate/value structure), and deciding
+    whether two sentences contradict is exactly the task LLMs do at ~5% recall. Facts with
+    no supplied triple are therefore skipped for value-based detection; this checker never
+    guesses contradiction from prose. Recall of the free-text case is 0 by construction
+    until the extraction pass emits triples — the R1 scale experiment (plan §6) will
+    measure real recall once it does.
+  - Semantic predicate aliasing ("is dead" vs "has died") — predicate keys are matched by
+    exact (normalized) string, so two triples must agree on the predicate spelling to be
+    compared. Cross-predicate entailment is out of scope for v0.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Mapping
+
+from pydantic import BaseModel
+
+from metanovel.artifacts.state import AtomicFact
+from metanovel.checks.findings import CheckFinding, Severity
+from metanovel.checks.intervals import intervals_overlap
+
+CHECK_ID = "facts.interval_overlap_contradiction"
+
+
+class FactTriple(BaseModel):
+    """Structured decomposition of a fact, supplied by the caller alongside the facts.
+
+    This is a *checker input*, not part of the AtomicFact schema (the schema stays
+    free-text; build-plan forbids modifying artifacts/). `predicate` is a stable key
+    (e.g. "location", "alive", "owner"); `value` the asserted value; `negated` flips it
+    ("NOT at the docks"). The extraction pass populates these.
+    """
+
+    predicate: str
+    value: str
+    negated: bool = False
+
+
+def _predicate_key(triple: FactTriple) -> str:
+    return triple.predicate.strip().casefold()
+
+
+def _incompatible(a: FactTriple, b: FactTriple) -> bool:
+    """Two triples on the same subject+predicate are incompatible when they assert
+    different values, or one negates a value the other affirms."""
+    if _predicate_key(a) != _predicate_key(b):
+        return False
+    same_value = a.value.strip().casefold() == b.value.strip().casefold()
+    if a.negated == b.negated:
+        # Both affirm or both deny: incompatible only if the values differ.
+        return not same_value
+    # One affirms, one denies: incompatible when they concern the same value.
+    return same_value
+
+
+def check_fact_contradictions(
+    facts: list[AtomicFact],
+    *,
+    triples: Mapping[str, FactTriple] | None = None,
+) -> list[CheckFinding]:
+    """Flag pairs of same-subject facts with incompatible triples and overlapping
+    validity intervals.
+
+    `triples` maps `fact_id -> FactTriple`; facts absent from it are skipped for
+    value-based comparison (see module docstring — free-text incompatibility is not
+    inferred). Returns one finding per contradicting pair, ordered by the pair's fact ids.
+    """
+    triples = triples or {}
+    findings: list[CheckFinding] = []
+    for i in range(len(facts)):
+        for j in range(i + 1, len(facts)):
+            fa, fb = facts[i], facts[j]
+            if fa.subject.id != fb.subject.id:
+                continue
+            ta, tb = triples.get(fa.fact_id), triples.get(fb.fact_id)
+            if ta is None or tb is None:
+                continue
+            if not _incompatible(ta, tb):
+                continue
+            if not intervals_overlap(
+                fa.valid_from, fa.valid_until, fb.valid_from, fb.valid_until
+            ):
+                continue
+            findings.append(
+                CheckFinding(
+                    check_id=CHECK_ID,
+                    severity=Severity.error,
+                    subjects=[fa.fact_id, fb.fact_id],
+                    note=(
+                        f"Facts about {fa.subject.id} contradict over predicate "
+                        f"'{ta.predicate}' with overlapping validity intervals: "
+                        f"'{fa.statement}' vs '{fb.statement}'."
+                    ),
+                    story_time=fa.valid_from or fb.valid_from,
+                )
+            )
+    return findings
