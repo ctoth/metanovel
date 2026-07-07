@@ -50,6 +50,8 @@ class AdapterResult:
     duration_s: float
     error: Optional[str]
     malformed_retries: int
+    # Fresh-connection whole-turn retries issued after a failed repair (0 or 1).
+    transport_retries: int = 0
 
 
 class _TurnCollector:
@@ -231,7 +233,34 @@ class Adapter:
         schema: Optional[SchemaType] = None,
         timeout_s: float = 300,
     ) -> AdapterResult:
-        """Send one turn; optionally enforce a JSON schema with one repair retry."""
+        """Send one turn; optionally enforce a JSON schema with one repair retry.
+
+        Transport resilience (H-program lesson, 2026-07-07): a schema turn whose
+        repair retry ALSO fails gets exactly one fresh-connection retry of the
+        whole turn — two multi-hour ablation arms died to single flaky JSON
+        replies. Bounded (max 2 turns x 2 attempts), still fail-loud after.
+        """
+        result = self._run_once(prompt, system_prompt, schema, timeout_s)
+        if schema is not None and result.error is not None and result.parsed is None:
+            try:
+                self.close()
+            except Exception:
+                pass
+            retry = self._run_once(prompt, system_prompt, schema, timeout_s)
+            retry.transport_retries = 1
+            retry.malformed_retries += result.malformed_retries
+            if retry.error is not None:
+                retry.error = f"{retry.error} (after fresh-connection retry; first attempt: {result.error})"
+            return retry
+        return result
+
+    def _run_once(
+        self,
+        prompt: str,
+        system_prompt: Optional[str] = None,
+        schema: Optional[SchemaType] = None,
+        timeout_s: float = 300,
+    ) -> AdapterResult:
         started_at = time.time()
 
         try:

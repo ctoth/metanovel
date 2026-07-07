@@ -327,23 +327,39 @@ def test_schema_repair_retry_succeeds():
 
 
 def test_schema_repair_retry_still_invalid():
-    conn = FakeConnection(["garbage one", "garbage two"])
+    # Both turns (original + fresh-connection retry) fail validation: fail loud.
+    conn = FakeConnection(["garbage one", "garbage two", "garbage three", "garbage four"])
     result = FakeAdapter(conn).run("prompt", schema=ScenePacket)
 
-    assert result.malformed_retries == 1
+    assert result.malformed_retries == 2  # one repair per turn attempt, summed
+    assert result.transport_retries == 1
     assert result.parsed is None
     assert result.error is not None
     assert "after repair retry" in result.error
-    assert result.text == "garbage two"  # text reflects the repair reply
+    assert "after fresh-connection retry" in result.error
+    assert result.text == "garbage four"  # text reflects the final reply
+    assert conn.closed  # the transport retry reconnected
 
 
-def test_schema_repair_retry_only_once():
-    # Three malformed replies available, but only one repair retry is issued.
-    conn = FakeConnection(["bad1", "bad2", "bad3"])
+def test_schema_retry_is_bounded():
+    # Endless malformed replies: exactly 4 sends (2 turns x original+repair), never a 5th.
+    conn = FakeConnection(["bad1", "bad2", "bad3", "bad4", "bad5", "bad6"])
     result = FakeAdapter(conn).run("prompt", schema=ScenePacket)
 
-    assert result.malformed_retries == 1
-    assert len(conn.sent) == 2  # original + one repair, never a third
+    assert len(conn.sent) == 4
+    assert result.transport_retries == 1
+    assert result.error is not None
+
+
+def test_schema_transport_retry_recovers():
+    # First turn fails through its repair; the fresh-connection turn succeeds.
+    conn = FakeConnection(["bad1", "bad2", VALID_PACKET])
+    result = FakeAdapter(conn).run("prompt", schema=ScenePacket)
+
+    assert result.error is None
+    assert result.parsed is not None
+    assert result.transport_retries == 1
+    assert len(conn.sent) == 3  # original + repair + fresh-turn original
 
 
 def test_dict_schema_missing_key_triggers_repair():
