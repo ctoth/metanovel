@@ -15,7 +15,11 @@ class ClaudeAdapter(Adapter):
 
     def __init__(
         self,
-        model: Optional[str] = None,
+        # Default pinned to sonnet — an unpinned adapter inherits the user's CLI
+        # session default (Fable during 2026-07 runs) and burns its quota. Pass an
+        # explicit model to override; pass model=None ONLY if you truly want the
+        # session default.
+        model: Optional[str] = "sonnet",
         working_dir: Optional[str] = None,
         permission_mode: str = "default",
         resume_session: Optional[str] = None,

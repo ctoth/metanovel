@@ -91,3 +91,10 @@ class RunStore:
         else:
             target.write_text(json.dumps(obj, indent=2) + "\n", encoding="utf-8")
         return target
+
+    def append_jsonl(self, relpath: str, obj: object) -> Path:
+        """Append one JSON line (incremental streams, e.g. the quality tripwire)."""
+        target = self.path(relpath)
+        with open(target, "a", encoding="utf-8") as f:
+            f.write(json.dumps(obj) + "\n")
+        return target

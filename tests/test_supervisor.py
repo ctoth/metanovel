@@ -359,6 +359,11 @@ def test_full_two_chapter_run_persists_everything(tmp_path):
         assert (rd / "metrics" / f"{cid}.verdict.json").exists()
     # Cross-chapter echo index (A5) is persisted as a diffable artifact.
     assert (rd / "artifacts" / "echo-index.json").exists()
+    # Incremental quality tripwire writes one line per accepted chapter.
+    qlines = (rd / "metrics" / "quality.jsonl").read_text(encoding="utf-8").strip().splitlines()
+    assert len(qlines) == 2
+    assert json.loads(qlines[0])["chapter"] == 1
+
     # Promise candidates from extraction MUST reach the pool (novella stress-run
     # regression: the pool stayed seeded-empty while facts flowed).
     pool = json.loads((rd / "artifacts" / "ch_2.promises.json").read_text(encoding="utf-8"))

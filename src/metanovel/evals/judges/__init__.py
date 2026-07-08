@@ -24,6 +24,10 @@ from metanovel.evals.judges.booookscore_pass import (
     sentence_windows,
 )
 from metanovel.evals.judges.coke_pass import STORYER_ASPECTS, coke_pass
+from metanovel.evals.judges.figurative_pass import (
+    figurative_pass,
+    prefilter_stock_vehicles,
+)
 from metanovel.evals.judges.panel import (
     VERBOSITY_RATIO,
     anonymize_names,
@@ -37,6 +41,8 @@ from metanovel.evals.judges.protocols import (
     Choice,
     CoKeReport,
     ErrorType,
+    FigurativeFigure,
+    FigurativeReport,
     ItemVote,
     JudgeError,
     JudgeMeta,
@@ -58,6 +64,8 @@ __all__ = [
     "Choice",
     "CoKeReport",
     "ErrorType",
+    "FigurativeFigure",
+    "FigurativeReport",
     "ItemVote",
     "JudgeError",
     "JudgeMeta",
@@ -75,6 +83,8 @@ __all__ = [
     "tigerscore_pass",
     "coke_pass",
     "STORYER_ASPECTS",
+    "figurative_pass",
+    "prefilter_stock_vehicles",
     "run_panel",
     "anonymize_names",
     "VERBOSITY_RATIO",

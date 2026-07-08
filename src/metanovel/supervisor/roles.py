@@ -38,7 +38,14 @@ def default_adapter_factory(config: RunConfig, *, working_dir: str | None = None
                 f"role {role!r} requests backend {backend!r}; only 'claude' is wired "
                 "in default_adapter_factory (multi-backend routing is the C6 experiment)"
             )
-        return ClaudeAdapter(working_dir=working_dir, allowed_tools=[])
+        # Model is pinned explicitly — never inherit the CLI session default.
+        # (2026-07-08: unpinned adapters inherited the user's session model — Fable —
+        # and burned its quota for every pipeline call. Default is sonnet.)
+        return ClaudeAdapter(
+            working_dir=working_dir,
+            allowed_tools=[],
+            model=config.model_for(role),
+        )
 
     return factory
 

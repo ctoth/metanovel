@@ -185,6 +185,58 @@ def _accept_best(first: ChapterResult, second: ChapterResult) -> tuple[ChapterRe
     return second, True
 
 
+# Alert thresholds for the incremental quality tripwire. Sources: Layer A human
+# band p90s (reports/calibration/), the echo gate default, and the novella
+# distinct-2 collapse (0.622 vs human floor 0.786 — reports/novella-stress-run.md).
+_QUALITY_THRESHOLDS = {
+    "findings_per_kw": 6.0,  # combined tier-1/2 human corpus p90 neighborhood
+    "stock_vehicles_per_kw": 1.0,  # figurative decoration (Q, 2026-07-08)
+    "echo_score": 0.12,  # just above the clean novella's ch5 trajectory (0.102)
+    "distinct_2_floor": 0.75,  # below = repetition collapse en route
+}
+
+
+def _emit_quality_line(store: RunStore, result: ChapterResult, index: int, echo_index) -> None:
+    """Per-chapter quality stats: metrics/quality.jsonl + stdout, [ALERT] on breach."""
+    from metanovel.evals.judges.figurative_pass import prefilter_stock_vehicles
+    from metanovel.evals.runner import analyze
+
+    report = analyze(result.text)
+    md = report.metrics.model_dump()
+    words = max(md.get("word_count", 1), 1)
+    per_kw = 1000.0 / words
+    from metanovel.evals.echo import echo_score as _echo_score
+
+    line = {
+        "chapter": index,
+        "words": words,
+        "findings_per_kw": round(len(report.findings) * per_kw, 2),
+        "stock_vehicles_per_kw": round(len(prefilter_stock_vehicles(result.text)) * per_kw, 2),
+        "echo_score": round(_echo_score(result.text, echo_index), 4),
+        "distinct_2": round(md.get("distinct_2", 1.0), 3),
+        "dialogue_ratio": round(md.get("dialogue_ratio", 0.0), 2),
+    }
+    store.append_jsonl("metrics/quality.jsonl", line)
+    print(
+        f"[quality] ch={index} findings/kw={line['findings_per_kw']} "
+        f"stock/kw={line['stock_vehicles_per_kw']} echo={line['echo_score']} "
+        f"distinct2={line['distinct_2']} dialogue={line['dialogue_ratio']}",
+        flush=True,
+    )
+    t = _QUALITY_THRESHOLDS
+    alerts = []
+    if line["findings_per_kw"] > t["findings_per_kw"]:
+        alerts.append(f"craft findings {line['findings_per_kw']}/kw > {t['findings_per_kw']}")
+    if line["stock_vehicles_per_kw"] > t["stock_vehicles_per_kw"]:
+        alerts.append(f"stock figures {line['stock_vehicles_per_kw']}/kw > {t['stock_vehicles_per_kw']}")
+    if line["echo_score"] > t["echo_score"]:
+        alerts.append(f"echo {line['echo_score']} > {t['echo_score']}")
+    if line["distinct_2"] < t["distinct_2_floor"]:
+        alerts.append(f"distinct-2 {line['distinct_2']} < floor {t['distinct_2_floor']}")
+    for a in alerts:
+        print(f"[ALERT] ch={index} {a}", flush=True)
+
+
 # --------------------------------------------------------------------------- #
 # Planning phase (persisted once; reused on resume)
 # --------------------------------------------------------------------------- #
@@ -605,6 +657,13 @@ def _run_structured(
         # (A5). Rebuilt from text next iteration, so this artifact is for inspection.
         echo_index.add_text(result.text)
         store.write_json(ECHO_INDEX_PATH, echo_index.to_json_dict())
+
+        # Incremental quality tripwire (Q, 2026-07-08: bad generation must never
+        # ship silently for hours). Cheap deterministic per-chapter stats, one
+        # JSONL line + a stdout line; threshold breaches print [ALERT] lines that
+        # an external Monitor tails into the conversation. Detection only — the
+        # gates decide acceptance; this makes drift VISIBLE at chapter 1, not 30.
+        _emit_quality_line(store, result, chapter.index, echo_index)
 
         words = len(result.text.split())
         total_words += words

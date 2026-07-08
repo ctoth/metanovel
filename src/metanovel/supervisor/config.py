@@ -129,6 +129,12 @@ class RunConfig(BaseModel):
     register_floor: str = "medium"  # LayerASeverity name
     context_word_budget: int | None = None
 
+    # Model selection: explicit, never the CLI session default. Sonnet by default
+    # (frontier quality is the judge/critic tier decision, not the bulk-drafting one);
+    # override per role via `models` (e.g. {"judge": "opus"}).
+    default_model: str = "sonnet"
+    models: dict[str, str] = Field(default_factory=dict)
+
     # Planning knobs.
     act_count: int = 3
     max_chapters_per_frontier: int = 3
@@ -170,6 +176,13 @@ class RunConfig(BaseModel):
         if role not in ROLES:
             raise ValueError(f"unknown role {role!r}; expected one of {ROLES}")
         return self.backends.get(role, "claude")
+
+    def model_for(self, role: str) -> str:
+        """Per-role model, defaulting to the run-wide default_model — NEVER the CLI
+        session default (2026-07-08: unpinned runs burned the session model's quota)."""
+        if role not in ROLES:
+            raise ValueError(f"unknown role {role!r}; expected one of {ROLES}")
+        return self.models.get(role, self.default_model)
 
 
 def load_config(path: str | Path, **overrides: Any) -> RunConfig:

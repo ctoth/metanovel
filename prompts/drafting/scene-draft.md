@@ -72,7 +72,12 @@ Forbidden failure modes (Q's deal-breakers — any one of these fails the scene)
    notices should fit their psychology, and a detail planted with weight should later pay
    off.
 8. Build figurative language from a fresh vehicle; never reuse a metaphor you would expect
-   to see in print already.
+   to see in print already (machines drinking/breathing data, the weight of an abstraction,
+   waves of emotion, tapestries, symphonies). Every figure must pay its weight: apply the
+   comparative test — write the plain phrasing in your head, and if the plain phrasing loses
+   nothing, USE THE PLAIN PHRASING. Decoration that only sounds literary is worse than a
+   flat sentence. And do not ship a clever figure you cannot parse literally: if its two
+   halves don't actually connect, the cleverness has collapsed — cut it.
 9. Hold the scene's intended emotion without naming it — realize it through event, gesture,
    and detail.
 10. Plant causes early for later payoffs; give downbeat scenes their foreshadowing; reveal

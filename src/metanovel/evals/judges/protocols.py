@@ -200,6 +200,84 @@ class CoKeReport(BaseModel):
 
 
 # --------------------------------------------------------------------------- #
+# Layer B — figurative-language QC (He 2023, HAUSER; 06-prose-craft §5)
+# --------------------------------------------------------------------------- #
+
+
+class FigurativeFigure(BaseModel):
+    """One extracted figure (metaphor/simile/personification) with its HAUSER verdicts.
+
+    Decomposed per CMDAG into tenor (what is described) and vehicle (what it is likened
+    to); then judged on four independent gates (06-prose-craft §5.2):
+
+    * `pays_weight` — does the figure carry scene-functional information a plain phrasing
+      would not? The test is COMPARATIVE: `plain_alternative` states the flat rewrite and
+      `note` says what is lost without the figure. If nothing is lost, this is False.
+    * `stock_vehicle` — is the vehicle a print/LLM commonplace (machines drinking/breathing
+      data, the weight of abstractions, oceans of emotion, tapestries, symphonies)? This is
+      HAUSER's inverse-frequency cliché signal expressed as a boolean (Orwell R1).
+    * `register_fit` — does the figure belong in this scene's register? A plain, technical
+      register can *exempt* a modest non-paying figure; a purple one in a spare scene is
+      mannerism (G4).
+    * `coherent` — does the figure parse at all? Catches collapsed cleverness — a
+      metaphor whose two halves do not actually connect.
+    """
+
+    span_excerpt: str
+    tenor: str
+    vehicle: str
+    pays_weight: bool
+    stock_vehicle: bool
+    register_fit: bool
+    coherent: bool
+    plain_alternative: str
+    note: str
+
+    @property
+    def is_defect(self) -> bool:
+        """A figure is a located defect when it fails ANY HAUSER gate.
+
+        Incoherent (collapsed cleverness) always fails. A stock vehicle always fails
+        (dead metaphor). A figure that pays no weight fails *unless* the register
+        exempts it (a plain figure in a plain scene is not mannerism). See §5.2.
+        """
+        if not self.coherent:
+            return True
+        if self.stock_vehicle:
+            return True
+        if not (self.pays_weight or self.register_fit):
+            return True
+        return False
+
+    def defect_reason(self) -> str:
+        """Human-readable reason(s) this figure is a defect (empty if it is clean)."""
+        reasons: list[str] = []
+        if not self.coherent:
+            reasons.append("incoherent (the figure does not parse — collapsed cleverness)")
+        if self.stock_vehicle:
+            reasons.append("stock vehicle (a metaphor you would already expect in print)")
+        if not self.pays_weight and not self.register_fit:
+            reasons.append("pays no weight (a plain phrasing would lose nothing here)")
+        return "; ".join(reasons)
+
+
+class FigurativeReport(BaseModel):
+    """Figurative-language audit for one scene/chapter: every figure + the density.
+
+    `density_per_1000w` is figures per 1000 words — the mannerism budget (T3.6). Human
+    fiction runs a modest figurative density; a spike over the register ceiling is the
+    signal that the prose is performing rather than serving (G4).
+    """
+
+    figures: list[FigurativeFigure] = Field(default_factory=list)
+    density_per_1000w: float
+    meta: JudgeMeta
+
+    def defects(self) -> list[FigurativeFigure]:
+        return [f for f in self.figures if f.is_defect]
+
+
+# --------------------------------------------------------------------------- #
 # Layer D — system-level pairwise panel (04-evaluation §4 anti-gaming)
 # --------------------------------------------------------------------------- #
 

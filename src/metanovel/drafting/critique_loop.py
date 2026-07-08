@@ -34,7 +34,8 @@ from metanovel.checks.findings import Severity as CheckSeverity
 from metanovel.checks.runner import CheckConfig, check_all
 from metanovel.evals.findings import Severity as LayerASeverity
 from metanovel.evals.judges.booookscore_pass import booookscore_pass
-from metanovel.evals.judges.protocols import JudgeSeverity
+from metanovel.evals.judges.figurative_pass import figurative_pass
+from metanovel.evals.judges.protocols import FigurativeFigure, JudgeSeverity
 from metanovel.evals.judges.tigerscore_pass import tigerscore_pass
 from metanovel.evals.runner import analyze
 from metanovel.extraction import apply, extract_chapter
@@ -66,6 +67,10 @@ _CHECK_TO_CRITIQUE: dict[CheckSeverity, Severity] = {
 }
 
 _REVISE_PROMPT = "scene-revise"
+
+# Figures per 1000 words above which the density guard fires (T3.6 mannerism budget).
+# Human fiction runs a modest figurative density; a spike is the "prose performing" signal.
+DEFAULT_FIGURATIVE_DENSITY_CEILING = 8.0
 
 
 @dataclass
@@ -188,6 +193,68 @@ def _symbolic_critiques(
     return out
 
 
+def _figurative_critiques(
+    text: str,
+    judge_adapter: Adapter,
+    *,
+    scene_id: str,
+    round_index: int,
+    start_seq: int,
+    density_ceiling: float,
+    timeout_s: float,
+) -> list[Critique]:
+    """Figurative-language defects (HAUSER; A8 style enforcement).
+
+    Each failing figure — incoherent, stock-vehicle, or paying no weight in a register
+    that doesn't excuse it — becomes a located defect whose suggested repair is the
+    figure's `plain_alternative` (CUT is the default for decoration). An over-budget
+    figurative density (T3.6) adds ONE further defect naming the three weakest figures.
+    """
+    report = figurative_pass(text, judge_adapter, timeout_s=timeout_s)
+    out: list[Critique] = []
+    seq = start_seq
+    for fig in report.defects():
+        # Incoherent figures damage the sentence; stock/decorative ones are local blemishes.
+        severity = Severity.major if not fig.coherent else Severity.minor
+        out.append(
+            Critique(
+                critique_id=f"crit_{scene_id}_r{round_index}_{seq}",
+                location=DiscourseSpan(note=f'figure: "{fig.span_excerpt}"'),
+                defect=(
+                    f"figurative language fails HAUSER ({fig.defect_reason()}). "
+                    f"Default fix: CUT. Plain alternative: {fig.plain_alternative}"
+                ),
+                evidence=fig.span_excerpt,
+                severity=severity,
+            )
+        )
+        seq += 1
+
+    if report.density_per_1000w > density_ceiling:
+        # Rank figures by how many gates they fail (weakest first), name the worst three.
+        def _weakness(f: FigurativeFigure) -> int:
+            return sum(
+                (not f.coherent, f.stock_vehicle, not f.pays_weight, not f.register_fit)
+            )
+
+        weakest = sorted(report.figures, key=_weakness, reverse=True)[:3]
+        named = "; ".join(f'"{f.span_excerpt}"' for f in weakest)
+        out.append(
+            Critique(
+                critique_id=f"crit_{scene_id}_r{round_index}_{seq}",
+                location=DiscourseSpan(note="whole scene"),
+                defect=(
+                    f"figurative density {report.density_per_1000w:.1f}/1000w over budget "
+                    f"({density_ceiling:.1f}) for register — cut the weakest figures. "
+                    f"Weakest: {named}"
+                ),
+                evidence=f"{len(report.figures)} figures over {density_ceiling:.1f}/1000w ceiling",
+                severity=Severity.minor,
+            )
+        )
+    return out
+
+
 def find_defects(
     text: str,
     *,
@@ -198,6 +265,8 @@ def find_defects(
     judge_adapter: Adapter | None = None,
     chapter_plan: ChapterPlan | None = None,
     cheap_mode: bool = True,
+    use_figurative: bool = False,
+    figurative_density_ceiling: float = DEFAULT_FIGURATIVE_DENSITY_CEILING,
     extract_adapter: Adapter | None = None,
     ledger: WorldStateLedger | None = None,
     story_time: StoryTime | None = None,
@@ -207,8 +276,10 @@ def find_defects(
     """Gather all located defects in `text` from the enabled sources (see module docstring).
 
     Layer A always runs (cheap, offline). TIGERScore runs when a `judge_adapter` is
-    supplied. The symbolic state checks run only when `cheap_mode` is False AND a prior
-    `ledger` + `story_time` are supplied (they require an extraction pass).
+    supplied. The figurative-language pass runs when `use_figurative` is set AND a
+    `judge_adapter` is supplied (one extra adapter call per round). The symbolic state
+    checks run only when `cheap_mode` is False AND a prior `ledger` + `story_time` are
+    supplied (they require an extraction pass).
     """
     critiques = _layer_a_critiques(
         text, floor=register_floor, scene_id=scene_id, round_index=round_index, start_seq=0
@@ -222,6 +293,16 @@ def find_defects(
             start_seq=len(critiques),
             packet=packet,
             chapter_plan=chapter_plan,
+            timeout_s=timeout_s,
+        )
+    if use_figurative and judge_adapter is not None:
+        critiques += _figurative_critiques(
+            text,
+            judge_adapter,
+            scene_id=scene_id,
+            round_index=round_index,
+            start_seq=len(critiques),
+            density_ceiling=figurative_density_ceiling,
             timeout_s=timeout_s,
         )
     if not cheap_mode and ledger is not None and story_time is not None:
@@ -303,6 +384,8 @@ def run_critique_loop(
     max_rounds: int = 2,
     cheap_mode: bool = True,
     register_floor: LayerASeverity = LayerASeverity.medium,
+    use_figurative: bool = False,
+    figurative_density_ceiling: float = DEFAULT_FIGURATIVE_DENSITY_CEILING,
     weights: RerankWeights | None = None,
     extract_adapter: Adapter | None = None,
     ledger: WorldStateLedger | None = None,
@@ -343,6 +426,8 @@ def run_critique_loop(
             judge_adapter=judge_adapter,
             chapter_plan=chapter_plan,
             cheap_mode=cheap_mode,
+            use_figurative=use_figurative,
+            figurative_density_ceiling=figurative_density_ceiling,
             extract_adapter=extract_adapter or draft_adapter,
             ledger=ledger,
             story_time=story_time,

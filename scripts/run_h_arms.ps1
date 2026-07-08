@@ -6,7 +6,9 @@
 $ErrorActionPreference = "Continue"
 Set-Location C:\Users\Q\code\metanovel
 
-$arms = @("FULL", "H3-nostate", "H5-nodiscourse", "H6-norevision")
+# v2: ALL arms rerun under identical code (Q, 2026-07-07: a mid-experiment
+# machinery change splits the comparison set across code versions — never mix).
+$arms = @("FULL", "H1-fixed", "H2-nograph", "H3-nostate", "H5-nodiscourse", "H6-norevision")
 $maxAttempts = 15
 $sleepSeconds = 1200
 
@@ -17,7 +19,7 @@ foreach ($arm in $arms) {
         uv run python -m metanovel.supervisor `
             --config "experiments/h-program/$arm.json" `
             --brief-file experiments/novella-brief-edge-of-charted-space.md `
-            --out "runs/h-program/$arm"
+            --out "runs/h-program-v2/$arm"
         if ($LASTEXITCODE -eq 0) {
             Write-Output "[$(Get-Date -Format o)] arm=$arm COMPLETE"
             $done = $true
