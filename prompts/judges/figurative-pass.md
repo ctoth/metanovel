@@ -20,11 +20,18 @@ For EACH figure, decide four things independently:
    bearing" — a receiver receiving a signal is exactly what "drank" dresses up; the plain
    "the receiver held that one bearing" loses nothing, so pays_weight is false.
 
-2. stock_vehicle — Is the vehicle a familiar print or LLM commonplace — a dead metaphor
-   you would already expect to see? Machines drinking / breathing / singing / swallowing
-   data; the weight of an abstraction (silence, grief, history); oceans, waves, or tides
-   of emotion; tapestries; symphonies; something moving "like a living thing"; emotion
-   "washing over" someone. If the vehicle is one of these worn coins, this is true.
+2. stock_vehicle — Is the vehicle a WORN COMMONPLACE FOR THIS TENOR CLASS — one of the
+   dead-metaphor families: machines drinking / breathing / singing / swallowing data;
+   the weight of an abstraction (silence, grief, history); oceans, waves, or tides of
+   emotion; tapestries; symphonies; something moving "like a living thing"; emotion
+   "washing over" someone. ONLY these families and their close kin count. "You would
+   expect to see it in print" is NOT the bar — almost every good figure has appeared in
+   print somewhere. A figure built from THIS scene's specific objects (this ship, this
+   crew, this procedure) is NOT stock even when its verb is ordinary. When in doubt:
+   stock_vehicle = false and pays_weight = true — flag only clear decoration. An
+   over-flagging critic drives revision churn toward frightened, plain prose, which is
+   its own craft failure (calibrated 2026-07-08: a first pass flagged ten figures in one
+   chapter, including several that plainly paid their way).
 
 3. register_fit — Does the figure belong in THIS passage's register? A spare, technical,
    procedural passage can carry a plain workaday figure without strain, and such a figure
