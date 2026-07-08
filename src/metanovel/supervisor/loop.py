@@ -653,17 +653,18 @@ def _run_structured(
         persistence.persist_chapter(result, ledger=ledger if features.use_state else None)
         if features.use_promises and promises is not None:
             store.write_json(promises_path(result.chapter_id), promises)
+        # Incremental quality tripwire (Q, 2026-07-08: bad generation must never
+        # ship silently for hours). MUST run BEFORE the chapter is folded into the
+        # echo index — scoring a chapter against an index containing itself reads
+        # echo=1.0 (the tripwire's own first alert, 2026-07-08, was this bug).
+        # Detection only — the gates decide acceptance; this makes drift VISIBLE
+        # at chapter 1, not 30.
+        _emit_quality_line(store, result, chapter.index, echo_index)
+
         # Fold the accepted chapter into the echo index and persist the diffable snapshot
         # (A5). Rebuilt from text next iteration, so this artifact is for inspection.
         echo_index.add_text(result.text)
         store.write_json(ECHO_INDEX_PATH, echo_index.to_json_dict())
-
-        # Incremental quality tripwire (Q, 2026-07-08: bad generation must never
-        # ship silently for hours). Cheap deterministic per-chapter stats, one
-        # JSONL line + a stdout line; threshold breaches print [ALERT] lines that
-        # an external Monitor tails into the conversation. Detection only — the
-        # gates decide acceptance; this makes drift VISIBLE at chapter 1, not 30.
-        _emit_quality_line(store, result, chapter.index, echo_index)
 
         words = len(result.text.split())
         total_words += words
